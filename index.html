@@ -958,6 +958,41 @@ section[id],.panel[id],#catSections{scroll-margin-top:168px}
  .join-btn{padding:11px 17px}
 }
 
+/* ===== Full product photo: square frame, never cropped/zoomed ===== */
+.pp-topbar{display:flex;align-items:center;gap:14px;min-width:0;margin-bottom:12px}
+.pp-back{flex-shrink:0;padding:4px 2px;min-height:34px;font-size:13.5px}
+.pp-crumb{margin:0;min-width:0;font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pp-imgwrap{width:min(100%,560px);margin:0 auto;aspect-ratio:1/1;max-height:92vw;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#0b1026,#1e1b4b 60%,#3b1470);box-shadow:var(--shadow-lg)}
+.pp-img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;border-radius:16px;background:transparent;box-shadow:none}
+.pp-zoom{top:12px;right:12px;width:38px;height:38px;background:#fff}
+img{height:auto}
+.slide-bg,.course-art img{height:100%}
+.card-imgwrap{background:linear-gradient(150deg,#0b1026,#1e1b4b);aspect-ratio:1/1}
+.card-imgwrap img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
+.mini-card img,.rel-card img,.lightbox-card img,.pd-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.slide-art{height:auto;aspect-ratio:1/1;object-fit:contain}
+.mini-card img,.rel-card img{background:#14103a}
+.offer-imgwrap .offer-img{object-fit:contain}
+@media(max-width:768px){
+ .pp-wrap{padding-top:6px}
+ .pp-topbar{gap:10px;margin-bottom:9px}
+ .pp-back{font-size:13px;min-height:32px}
+ .pp-crumb{font-size:12px}
+ .pp-top{gap:13px}
+ .pp-imgwrap{width:calc(100% - 24px);max-width:92vw;max-height:92vw}
+ .pp-info{display:flex;flex-direction:column}
+ .pp-title{order:1;font-size:22px;text-align:center;line-height:1.3}
+ .pp-price-row{order:2;justify-content:center;margin:8px 0 2px;gap:11px}
+ .pp-price{font-size:26px}
+ .pp-plans{order:3;justify-content:center;margin:12px 0 2px}
+ .pp-short{order:4;margin-top:12px}
+ .pp-bullets{order:5}
+ .pp-qty-row{order:6}
+ .pp-buy{order:7}
+ .pp-wa{order:8}
+ .pp-join{order:9}
+}
+
 </style>
 </head>
 <body>
@@ -1494,7 +1529,7 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");c
 function showView(name){
  ["shopView","productView","checkoutView","successView","adminView"].forEach(function(v){$(v).classList.toggle("active",v===name);});
  $("siteFooter").style.display = name==="adminView" ? "none" : "";
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo(0,0);
 }
 function scrollToId(id){var el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
 
@@ -1745,9 +1780,9 @@ function renderProductPage(){
  var plan=p.plans[pdState.planIdx];
  var out=p.stock<=0;
  var h='';
- h+='<button class="pp-back" id="ppBack">← শপে ফিরে যান</button>';
- h+='<div class="pp-crumb"><button id="crumbHome">Home</button> / <button id="crumbCat">'+esc(CATS[p.cat]||p.cat)+'</button> / '+esc(p.name)+'</div>';
- h+='<div class="pp-top"><div class="pp-imgwrap"><img class="pp-img" src="'+esc(p.img)+'" alt="'+esc(p.short)+' — SM Tech Shop" width="800" height="800">'
+ h+='<div class="pp-topbar"><button class="pp-back" id="ppBack">← শপে ফিরে যান</button>';
+ h+='<div class="pp-crumb"><button id="crumbHome">Home</button> / <button id="crumbCat">'+esc(CATS[p.cat]||p.cat)+'</button> / '+esc(p.name)+'</div></div>';
+ h+='<div class="pp-top"><div class="pp-imgwrap"><img class="pp-img" src="'+esc(p.img)+'" alt="'+esc(p.short)+' — SM Tech Shop" width="600" height="600">'
   +'<button class="pp-zoom" id="ppZoom" aria-label="বড় ছবি দেখুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21" stroke-linecap="round"/><path d="M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></button></div>';
  h+='<div class="pp-info"><h1 class="pp-title">'+esc(p.name)+'</h1>';
  h+='<div class="pp-plans" id="ppPlans">'+p.plans.map(function(pl,i){
@@ -1803,7 +1838,8 @@ function renderProductPage(){
   b.onclick=function(){
    var g=b.getAttribute("data-join");
    if(g==="WhatsApp")waOrder("SM Tech Shop-এর WhatsApp গ্রুপে যোগ দিতে চাই");
-   else toast("ডেমো: আসল সাইটে এখানে SM Tech Shop-এর "+g+" গ্রুপ খুলবে");
+   else if(g==="Telegram")window.open("https://telegram.org/","_blank");
+   else window.open("https://www.facebook.com/","_blank");
   };
  });
  $("tabDesc").onclick=function(){$("tabDesc").classList.add("active");$("tabReviews").classList.remove("active");$("ppDesc").hidden=false;$("ppReviews").hidden=true;};
@@ -2058,7 +2094,7 @@ document.addEventListener("click",function(ev){
  var add=closest("[data-add]");
  if(add){var ap=byId(add.getAttribute("data-add"));if(ap)addToCart(ap.id,basePlan(ap).label,1,false);return;}
  var buy=closest("[data-buy]");
- if(buy){var bp=byId(buy.getAttribute("data-buy"));if(bp){addToCart(bp.id,basePlan(bp).label,1,false);renderCheckout();showView("checkoutView");}return;}
+ if(buy){openProduct(buy.getAttribute("data-buy"));return;}
  var open=closest("[data-open]");
  if(open){ev.preventDefault();openProduct(open.getAttribute("data-open"));return;}
  var openP=closest("[data-open-product]");
@@ -2118,6 +2154,7 @@ $("searchBtn").onclick=function(){
  var q=$("searchInput").value.trim().toLowerCase();
  if(!q){scrollToId("products");return;}
  var hit=products.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||p.short.toLowerCase().indexOf(q)>-1;})[0];
+ $("suggestBox").classList.remove("open");
  if(hit)openProduct(hit.id);else toast("“"+q+"” পাওয়া যায়নি");
 };
 $("searchInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("searchBtn").click();});
@@ -2185,7 +2222,7 @@ $("footerWa").onclick=function(e){e.preventDefault();waOrder("সাপোর্
 Array.prototype.forEach.call(document.querySelectorAll("[data-social]"),function(b){
  b.onclick=function(){
   if(b.getAttribute("data-social")==="WhatsApp")waOrder("প্রোডাক্ট সম্পর্কে জানতে চাই");
-  else toast("ডেমো: আসল সাইটে এখানে SM Tech Shop-এর "+b.getAttribute("data-social")+" পেজ খুলবে");
+  else window.open("https://www.facebook.com/","_blank");
  };
 });
 $("photoDrop").onclick=function(){$("photoInput").click();};
