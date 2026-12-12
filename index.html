@@ -12,6 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>if((location.hash||"").toLowerCase()==="#admin")document.documentElement.classList.add("admin-boot");</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{
  --blue:#2563eb; --violet:#7c3aed; --magenta:#c026d3; --ink:#0f172a; --muted:#64748b;
@@ -1551,7 +1554,7 @@ html.admin-boot .wa-float,body.admin-mode .wa-float{display:none!important}
    <button class="quick-card" id="quickShop"><span class="q-ico">🏪</span>শপ দেখুন<small>ক্রেতারা যা দেখে</small></button>
   </div>
   <div class="admin-stats" id="adminStats"></div>
-  <p id="adminDashNote" style="font-size:13px;color:var(--muted);font-weight:700;margin:-8px 0 16px">সব পরিবর্তন এই ব্রাউজারেই সেভ থাকে (reload দিলেও থাকবে)। ডোমেইন-হোস্টিংসহ আসল সার্ভার সংস্করণে এগুলো সার্ভারে সেভ হবে।</p>
+  <p id="adminDashNote" style="font-size:13px;color:var(--muted);font-weight:700;margin:-8px 0 16px">☁ সার্ভারের সাথে যুক্ত হচ্ছে… যা বদলাবেন, সার্ভারে সেভ হয়ে সব কাস্টমার নতুনটাই দেখতে পাবে।</p>
 
  <div class="admin-screen-head" id="adminScreenHead" hidden><div class="wrap">
   <button class="admin-back-btn" id="adminScreenBack" data-back-to="dashboard">← ড্যাশবোর্ড</button>
@@ -1729,7 +1732,7 @@ html.admin-boot .wa-float,body.admin-mode .wa-float{display:none!important}
      <button class="btn btn-grad" id="saveSettingsBtn" style="width:100%;padding:13px">সেটিংস সেভ করুন</button>
      <div style="border:2px dashed #a5b4fc;border-radius:16px;padding:16px;margin-top:18px;background:#f5f7ff">
       <h4 style="font-size:17px;margin-bottom:8px">💾 সেটিংস ব্যাকআপ</h4>
-      <p style="color:var(--muted);font-weight:600;font-size:14px;line-height:1.65;margin-bottom:13px">আপনার সব সেটিংস — bKash/Nagad নম্বর, USDT অ্যাড্রেস, WhatsApp, প্রোডাক্ট, ব্যানার, অর্ডার — এই ব্রাউজারেই স্থায়ীভাবে সেভ থাকে, ওয়েবসাইট আপডেট হলেও মুছবে না। তবু মাঝে মাঝে ব্যাকআপ ফাইল ডাউনলোড করে রাখুন; ফোন/ব্রাউজার বদলালে ওই ফাইল থেকে সব ফিরিয়ে আনা যাবে। ব্যাকআপ ফাইলে Admin পাসওয়ার্ডও থাকে — ফাইলটা নিজের কাছে নিরাপদে রাখুন, কাউকে পাঠাবেন না।</p>
+      <p style="color:var(--muted);font-weight:600;font-size:14px;line-height:1.65;margin-bottom:13px">আপনার সব সেটিংস — bKash/Nagad নম্বর, USDT অ্যাড্রেস, WhatsApp, প্রোডাক্ট, ব্যানার — এখন সার্ভারে সেভ থাকে, তাই ফোন/ব্রাউজার বদলালেও সবাই একই দোকান দেখবে, ওয়েবসাইট আপডেট হলেও মুছবে না। তবু বাড়তি নিরাপত্তার জন্য মাঝে মাঝে ব্যাকআপ ফাইল ডাউনলোড করে রাখুন। ব্যাকআপ ফাইলে Admin পাসওয়ার্ডও থাকতে পারে — ফাইলটা নিজের কাছে নিরাপদে রাখুন, কাউকে পাঠাবেন না।</p>
       <button class="btn btn-grad" id="exportBackupBtn" style="width:100%;padding:13px">⬇ সেটিংস ব্যাকআপ ডাউনলোড</button>
       <button class="btn" id="importBackupBtn" style="width:100%;padding:13px;margin-top:9px;color:var(--violet);border:2px solid #c7d2fe">⬆ ব্যাকআপ থেকে ফিরিয়ে আনুন</button>
       <input type="file" id="importBackupFile" accept=".json,application/json" hidden>
@@ -2137,6 +2140,7 @@ function saveStore(){
  }
  storeSaveFailed=false;
  try{localStorage.setItem(STORE_BACKUP_KEY,payload);}catch(e){/* mirror is best-effort */}
+ if(!window.__cloudSuppress&&typeof window.__cloudSyncStore==="function")window.__cloudSyncStore().catch(function(){});
  return true;
 }
 function readStoreKey(key){
@@ -2767,7 +2771,8 @@ function placeOrder(){
  cart={};coupon=null;payShotData=null;
  $("shotDropInner").innerHTML='📷 স্ক্রিনশট আপলোড করুন<small style="display:block;color:var(--muted);margin-top:4px">USDT পাঠানোর পর ক্রিপ্টো অ্যাপের স্ক্রিনশট দিন</small>';
  $("trxId").value="";$("senderNum").value="";
- saveStore();
+ window.__cloudSuppress=true;saveStore();window.__cloudSuppress=false;
+ if(typeof window.__cloudCreateOrder==="function")window.__cloudCreateOrder(order);
  $("successName").textContent=name;
  $("successOrderNo").textContent="অর্ডার নং: "+order.no+" • "+money(order.total)+(crypto?" ("+order.usdt+" USDT)":"")+" • "+payMethod;
  $("tlOrderDetail").textContent=order.items.map(function(it){var pr=byId(it.pid);return (pr?pr.short:it.pid)+" ("+it.plan+")";}).join(", ");
@@ -2825,36 +2830,19 @@ function adminLoginMode(){
  if(!settings.adminEmail&&settings.adminPass)return "upgrade";
  return "login";
 }
+var ADMIN_EMAIL="spmranagaming@gmail.com";
 function showAdminLogin(){
- var mode=adminLoginMode();
+ var mode="firebase";
  closeCart();closeMenu();
  document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});
- if(mode==="setup"){
-  $("adminLoginTitle").textContent="Admin Panel সেটআপ";
-  $("adminLoginSub").textContent="প্রথমবার ঢুকছেন — নিজের Admin Gmail আর পাসওয়ার্ড সেট করুন। পরেরবার এই Gmail ও পাসওয়ার্ড দিয়েই লগইন করতে হবে।";
-  $("adminPassLabel").textContent="Password";
-  $("adminConfirmField").style.display="";
-  $("adminPassInput").setAttribute("autocomplete","new-password");
-  $("adminLoginBtn").textContent="Admin অ্যাকাউন্ট তৈরি করে ঢুকুন";
-  $("adminPassHint").textContent="পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে। Gmail আর পাসওয়ার্ড মনে রাখুন — এগুলো ছাড়া Admin Panel-এ ঢোকা যাবে না।";
- }else if(mode==="upgrade"){
-  $("adminLoginTitle").textContent="Admin Gmail সেট করুন";
-  $("adminLoginSub").textContent="আগে শুধু পাসওয়ার্ড সেট করা ছিল। এখন নিজের Admin Gmail বসান আর বর্তমান পাসওয়ার্ড দিয়ে নিশ্চিত করুন — পরেরবার Gmail ও পাসওয়ার্ড দুটোই লাগবে।";
-  $("adminPassLabel").textContent="বর্তমান Admin Password";
-  $("adminConfirmField").style.display="none";
-  $("adminPassInput").setAttribute("autocomplete","current-password");
-  $("adminLoginBtn").textContent="Gmail সেট করে Admin Panel-এ ঢুকুন";
-  $("adminPassHint").textContent="আপনার আগের পাসওয়ার্ডই থাকবে, শুধু Gmail যোগ হবে।";
- }else{
-  $("adminLoginTitle").textContent="Admin Panel";
-  $("adminLoginSub").textContent="Admin Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন।";
-  $("adminPassLabel").textContent="Password";
-  $("adminConfirmField").style.display="none";
-  $("adminPassInput").setAttribute("autocomplete","current-password");
-  $("adminLoginBtn").textContent="লগইন করুন";
-  $("adminPassHint").textContent="";
- }
- $("adminGmailInput").value="";
+ $("adminLoginTitle").textContent="Admin Panel";
+ $("adminLoginSub").textContent="Admin Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন। যা বদলাবেন সার্ভারে সেভ হবে — সব কাস্টমার নতুনটাই দেখতে পাবে।";
+ $("adminPassLabel").textContent="Password";
+ $("adminConfirmField").style.display="";
+ $("adminPassInput").setAttribute("autocomplete","current-password");
+ $("adminLoginBtn").textContent="লগইন করুন";
+ $("adminPassHint").textContent="Admin Gmail: "+ADMIN_EMAIL+" — শুধু এই Gmail দিয়েই ঢোকা যাবে। প্রথমবার হলে একই পাসওয়ার্ড Confirm Password-এও লিখুন, অ্যাকাউন্ট তৈরি হয়ে যাবে। পরেরবার শুধু Gmail ও পাসওয়ার্ড দিলেই হবে। পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+ $("adminGmailInput").value=ADMIN_EMAIL;
  $("adminPassInput").value="";
  $("adminConfirmInput").value="";
  $("errAdminLogin").textContent="";
@@ -3084,7 +3072,9 @@ function setOrderStatus(no,status,msg){
  orders.forEach(function(o){
   if(o.no===no){o.status=status;if(status==="delivered")o.expiry=Date.now()+30*86400000;}
  });
- saveStore();renderAdmin();
+ window.__cloudSuppress=true;saveStore();window.__cloudSuppress=false;
+ if(typeof window.__cloudUpdateOrder==="function")window.__cloudUpdateOrder(no);
+ renderAdmin();
  if(typeof updateOrdersBadge==="function")updateOrdersBadge();
  if($("ordersView").classList.contains("active"))renderOrders();
  if(adminScreen==="adminOrderDetail"&&currentOrderDetail===no)openOrderDetail(no,true);
@@ -3102,7 +3092,8 @@ function openOrderDetail(no,keepScroll){
   +'<br><b>'+(o.pay.indexOf("USDT")===0?"TxHash":"Transaction ID")+':</b> '+esc(o.trx)
   +'<br><b>অবস্থা:</b> '+STATUS_BN[o.status]+' • '+esc(o.time)
   +(o.rejectReason?'<br><b>বাতিলের কারণ:</b> '+esc(o.rejectReason):"")+'</p>';
- if(o.shot)h+='<p style="font-weight:800;margin:14px 0 8px">পেমেন্টের স্ক্রিনশট (বড় দেখতে ক্লিক করুন)</p><img class="shot-thumb" id="orderShot" src="'+o.shot+'" alt="পেমেন্টের স্ক্রিনশট">';
+ var safeShot=(typeof o.shot==="string"&&/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=\s]+$/.test(o.shot))?o.shot:"";
+ if(safeShot)h+='<p style="font-weight:800;margin:14px 0 8px">পেমেন্টের স্ক্রিনশট (বড় দেখতে ক্লিক করুন)</p><img class="shot-thumb" id="orderShot" src="'+esc(safeShot)+'" alt="পেমেন্টের স্ক্রিনশট">';
  h+='<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'
   +'<button class="mini-btn" data-order-wa="'+esc(o.no)+'">WhatsApp-এ মেসেজ</button>';
  if(o.status==="pending")h+='<button class="mini-btn approve" data-approve="'+esc(o.no)+'">✓ Approve</button><button class="mini-btn reject" data-reject="'+esc(o.no)+'">✕ Reject</button>';
@@ -3112,7 +3103,7 @@ function openOrderDetail(no,keepScroll){
  showAdminScreen("adminOrderDetail",keepScroll);
  $("adminScreenTitle").textContent="🧾 অর্ডার "+o.no;
  var shot=$("orderShot");
- if(shot)shot.onclick=function(){$("lightboxImg").src=o.shot;$("lightbox").classList.add("open");};
+ if(shot)shot.onclick=function(){$("lightboxImg").src=safeShot;$("lightbox").classList.add("open");};
 }
 function placeholderArt(name,cat){
  var hues={ai:["#123a9e","#6d28d9"],video:["#04252b","#0d9488"],education:["#5b21d6","#00a9c7"],streaming:["#5c0a14","#e11d48"],course:["#3b1470","#c026d3"],more:["#0e7490","#65a30d"]};
@@ -3491,6 +3482,7 @@ function openProfile(){
  if(location.hash!=="#account"&&location.hash!=="#admin")location.hash="account";
 }
 function renderOrders(){
+ if(typeof window.__cloudFetchMyOrders==="function")window.__cloudFetchMyOrders();
  var prompt=$("ordersGuestPrompt");if(prompt)prompt.style.display=user?"none":"";
  var list=visibleOrders();
  var filters=[["all","সব অর্ডার"],["pending","⏳ Pending"],["approved","📦 To Deliver"],["delivered","✓ Completed"],["rejected","✕ Rejected"]];
@@ -3977,7 +3969,7 @@ $("accountShopBtn").onclick=function(){setCategory("all");showView("shopView");}
 $("profileSaveBtn").onclick=saveProfile;
 
 $("adminBackShop").onclick=function(){goShopHome();};
-function adminLogoutNow(){adminAuthed=false;currentOrderDetail=null;showAdminScreen("dashboard");showAdminLogin();toast("Admin Panel থেকে লগআউট হয়েছে");}
+function adminLogoutNow(){if(typeof window.__adminFirebaseLogout==="function")window.__adminFirebaseLogout();adminAuthed=false;currentOrderDetail=null;showAdminScreen("dashboard");showAdminLogin();toast("Admin Panel থেকে লগআউট হয়েছে");}
 $("adminLogout").onclick=adminLogoutNow;
 $("adminScreenLogout").onclick=adminLogoutNow;
 $("adminScreenShop").onclick=function(){goShopHome();};
@@ -3992,26 +3984,37 @@ $("adminLoginBack").onclick=function(){goShopHome();};
 function adminLoginError(msg){var e=$("errAdminLogin");e.textContent=msg;e.classList.add("show");}
 $("adminLoginForm").addEventListener("submit",function(ev){
  ev.preventDefault();
- var mode=adminLoginMode();
  var gmail=$("adminGmailInput").value.trim().toLowerCase();
  var entered=$("adminPassInput").value;
+ var confirm=$("adminConfirmInput").value;
  $("errAdminLogin").classList.remove("show");
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail)){adminLoginError("সঠিক Admin Gmail লিখুন (যেমন: you@gmail.com)।");$("adminGmailInput").focus();return;}
- if(mode==="setup"){
-  if(entered.length<4){adminLoginError("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।");$("adminPassInput").focus();return;}
-  if(entered!==$("adminConfirmInput").value){adminLoginError("দুই জায়গায় একই পাসওয়ার্ড লিখুন — Confirm Password মিলছে না।");$("adminConfirmInput").focus();return;}
-  settings.adminEmail=gmail;settings.adminPass=entered;saveStore();
- }else if(mode==="upgrade"){
-  if(entered!==settings.adminPass){adminLoginError("বর্তমান Admin পাসওয়ার্ড ঠিক নয় — আবার চেষ্টা করুন।");$("adminPassInput").focus();return;}
-  settings.adminEmail=gmail;saveStore();
- }else{
-  if(gmail!==String(settings.adminEmail||"").trim().toLowerCase()||entered!==settings.adminPass){
-   adminLoginError("Gmail অথবা পাসওয়ার্ড ঠিক নয় — আবার চেষ্টা করুন।");$("adminPassInput").value="";$("adminPassInput").focus();return;
-  }
+ if(gmail!==ADMIN_EMAIL){adminLoginError("শুধু Admin Gmail ("+ADMIN_EMAIL+") দিয়ে Admin Panel-এ ঢোকা যাবে।");$("adminGmailInput").focus();return;}
+ if(entered.length<6){adminLoginError("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");$("adminPassInput").focus();return;}
+ if(confirm&&confirm!==entered){adminLoginError("দুই জায়গায় একই পাসওয়ার্ড লিখুন — Confirm Password মিলছে না।");$("adminConfirmInput").focus();return;}
+ if(typeof window.__adminFirebaseLogin==="function"&&window.firebase){
+  var btn=$("adminLoginBtn");btn.disabled=true;btn.textContent="লগইন হচ্ছে…";
+  window.__adminFirebaseLogin(gmail,entered,confirm).then(function(){
+   btn.disabled=false;btn.textContent="লগইন করুন";
+   adminAuthed=true;
+   $("adminPassInput").value="";$("adminConfirmInput").value="";
+   renderAdmin();showAdminScreen("dashboard");showView("adminView");toast("স্বাগতম Admin Panel-এ ⚙");
+  }).catch(function(msg){
+   btn.disabled=false;btn.textContent="লগইন করুন";
+   adminLoginError(msg||"লগইন হয়নি — আবার চেষ্টা করুন।");
+   $("adminPassInput").focus();
+  });
+  return;
  }
- adminAuthed=true;
- $("adminPassInput").value="";$("adminConfirmInput").value="";
- renderAdmin();showAdminScreen("dashboard");showView("adminView");toast("স্বাগতম Admin Panel-এ ⚙");
+ /* Firebase SDK লোড না হলে (ইন্টারনেট সমস্যা) আগের লোকাল পাসওয়ার্ডে ঢোকা যাবে,
+    তবে তখন পরিবর্তন সার্ভারে যাবে না — ইন্টারনেট ঠিক হলে আবার লগইন করুন। */
+ if(settings.adminPass&&entered===settings.adminPass){
+  adminAuthed=true;
+  $("adminPassInput").value="";$("adminConfirmInput").value="";
+  renderAdmin();showAdminScreen("dashboard");showView("adminView");
+  toast("⚠ অফলাইন মোডে ঢুকেছেন — পরিবর্তন এখন সার্ভারে যাবে না, ইন্টারনেট ঠিক হলে আবার লগইন করুন");
+  return;
+ }
+ adminLoginError("সার্ভারের সাথে যোগাযোগ হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
 });
 $("confirmYesBtn").onclick=function(){
  $("confirmModal").classList.remove("open");
@@ -4079,8 +4082,8 @@ $("saveFlashBtn").onclick=function(){
 };
 function saveShopSettings(){
  var adminEmailVal=$("setAdminEmail").value.trim().toLowerCase();
- if(adminEmailVal&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmailVal)){toast("সঠিক Admin Gmail লিখুন (যেমন: you@gmail.com)");$("setAdminEmail").focus();return;}
- if(adminEmailVal)settings.adminEmail=adminEmailVal;
+ if(adminEmailVal&&adminEmailVal!==ADMIN_EMAIL){toast("Admin Gmail বদলানো যাবে না — "+ADMIN_EMAIL+"-ই থাকবে, নাহলে সার্ভারে সেভ হবে না");$("setAdminEmail").value=ADMIN_EMAIL;return;}
+ settings.adminEmail=ADMIN_EMAIL;
  settings.shopName=$("setShopName").value.trim()||settings.shopName;
  settings.tagline=$("setTagline").value.trim()||settings.tagline;
  settings.announce=$("setAnnounce").value.trim()||settings.announce;
@@ -4093,7 +4096,11 @@ function saveShopSettings(){
  settings.hours=$("setHours").value.trim()||settings.hours;
  settings.googleClientId=$("setGoogleClientId").value.trim();
  var newPass=$("setAdminPass").value.trim();
- if(newPass){settings.adminPass=newPass;$("setAdminPass").value="";}
+ if(newPass){
+  if(newPass.length<6){toast("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে");$("setAdminPass").focus();return;}
+  settings.adminPass=newPass;$("setAdminPass").value="";
+  if(typeof window.__adminChangePassword==="function")window.__adminChangePassword(newPass);
+ }
  saveStore();applySettingsToPage();renderAll();renderAdmin();
  toast("সেটিংস সেভ হয়েছে — শপে আপডেট দেখুন ✓");
 }
@@ -4134,7 +4141,7 @@ $("importBackupFile").addEventListener("change",function(){
  reader.readAsText(file);
 });
 $("resetStoreBtn").onclick=function(){
- askConfirm("সব ডিফল্টে ফিরবেন?","প্রোডাক্ট, অর্ডার, সেটিংস — সব পরিবর্তন মুছে আগের অবস্থায় ফিরে যাবে। আগে ব্যাকআপ ডাউনলোড করে রাখলে পরে ফিরিয়ে আনা যাবে।",false,function(){
+ askConfirm("সব ডিফল্টে ফিরবেন?","শুধু এই ব্রাউজারের সেভ করা তথ্য মুছবে — সার্ভারে সেভ করা দোকানের তথ্য আবার ফিরে আসবে, কাস্টমারদের কাছে কিছু বদলাবে না। আগে ব্যাকআপ ডাউনলোড করে রাখলে পরে ফিরিয়ে আনা যাবে।",false,function(){
   try{
    [STORE_KEY,STORE_BACKUP_KEY,ACCOUNTS_KEY,ACCOUNTS_BACKUP_KEY,SESSION_KEY].forEach(function(k){localStorage.removeItem(k);});
    legacyStoreKeys().forEach(function(k){localStorage.removeItem(k);});
@@ -4228,6 +4235,302 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){closeCart();closeMenu();document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});}
 });
 
+/* ---------- Firebase cloud sync (server = সবার জন্য একই দোকান) ----------
+   shop/store doc: settings (payment/social/flash), banners, coupons,
+   categories, reviews. products collection: one doc per product.
+   orders collection: customer orders; admin reads/updates live.
+   Local store stays as cache/offline mirror; server data wins on load. */
+var FIREBASE_CONFIG={apiKey:"AIzaSyCjgy39p3z2_ucnGmdmQSy6w1_I6TFbo3g",authDomain:"sm-tech-shop.firebaseapp.com",projectId:"sm-tech-shop",storageBucket:"sm-tech-shop.firebasestorage.app",messagingSenderId:"496691807766",appId:"1:496691807766:web:ed9ed43ce5a1cdb0c2d737"};
+var cloudDB=null,cloudAuth=null,cloudReady=false,cloudClientId="c"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+var cloudServerProductIds={},cloudStoreSeen=false,cloudProductsSeen=false,cloudSeedCheckedFor=null;
+var cloudOrdersUnsub=null,cloudSyncTimer=null,cloudSyncWaiters=[],cloudMyOrdersBusy=false,cloudMyOrdersAt=0;
+function setSyncStatus(msg){
+ var el=$("adminDashNote");if(el)el.textContent=msg;
+}
+function cloudClone(o){return JSON.parse(JSON.stringify(o));}
+function cloudIsAdmin(){
+ return !!(cloudAuth&&cloudAuth.currentUser&&String(cloudAuth.currentUser.email||"").toLowerCase()===ADMIN_EMAIL);
+}
+function cloudRerender(){
+ applySettingsToPage();renderBanners();startSlider();renderAll();tickCountdown();
+ var ae=document.activeElement;
+ var typing=ae&&$("adminView").contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+ if(adminAuthed&&!typing)renderAdmin();
+ if($("ordersView").classList.contains("active"))renderOrders();
+ if(typeof updateOrdersBadge==="function")updateOrdersBadge();
+}
+function cloudApplyStore(d){
+ if(!d)return;
+ if(isPlainObj(d.settings)){
+  var sv=cloudClone(d.settings);delete sv.adminPass;
+  settings=mergeSavedValue(settings,sv);
+  settings.adminEmail=ADMIN_EMAIL;
+ }
+ if(Array.isArray(d.banners))banners=cloudClone(d.banners);
+ if(Array.isArray(d.coupons))coupons=cloudClone(d.coupons);
+ if(Array.isArray(d.reviews))reviews=cloudClone(d.reviews);
+ if(isPlainObj(d.cats)&&Object.keys(d.cats).length)CATS=cloudClone(d.cats);
+ if(d.orderSeq&&Number(d.orderSeq)>orderSeq)orderSeq=Number(d.orderSeq);
+}
+function cloudApplyProducts(list){
+ if(!list.length)return;
+ list.sort(function(a,b){return (a.sortOrder||0)-(b.sortOrder||0);});
+ products=list.map(function(pr){var c=cloudClone(pr);delete c.sortOrder;return c;});
+}
+function cloudMirrorLocal(){
+ window.__cloudSuppress=true;
+ try{saveStore();}catch(e){}
+ window.__cloudSuppress=false;
+}
+function cloudInit(){
+ if(cloudReady)return true;
+ if(!window.firebase||!firebase.initializeApp){
+  setSyncStatus("⚠ সার্ভারের সাথে যোগাযোগ হয়নি (অফলাইন) — এই ব্রাউজারের সেভ করা তথ্য দেখাচ্ছে। ইন্টারনেট ঠিক হলে পেজ reload করুন।");
+  return false;
+ }
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  cloudAuth=firebase.auth();cloudDB=firebase.firestore();
+ }catch(e){
+  setSyncStatus("⚠ সার্ভার চালু করা যায়নি — এই ব্রাউজারের সেভ করা তথ্য দেখাচ্ছে।");
+  return false;
+ }
+ cloudReady=true;
+ try{cloudAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
+ setSyncStatus("☁ সার্ভারের সাথে যুক্ত — যা বদলাবেন, সার্ভারে সেভ হয়ে সব কাস্টমার নতুনটাই দেখতে পাবে।");
+ /* live shop settings/banners/coupons/categories/reviews */
+ cloudDB.collection("shop").doc("store").onSnapshot(function(snap){
+  cloudStoreSeen=true;
+  if(!snap.exists)return;
+  if(snap.metadata&&snap.metadata.hasPendingWrites)return; /* নিজের লেখার echo */
+  var d=snap.data()||{};
+  if(d.clientId===cloudClientId)return;
+  cloudApplyStore(d);cloudMirrorLocal();cloudRerender();
+ },function(){
+  setSyncStatus("⚠ সার্ভার থেকে তথ্য আনা যায়নি (অফলাইন) — এই ব্রাউজারের সেভ করা তথ্য দেখাচ্ছে।");
+ });
+ /* live products */
+ cloudDB.collection("products").onSnapshot(function(snap){
+  cloudProductsSeen=true;
+  cloudServerProductIds={};
+  var list=[];
+  snap.forEach(function(doc){cloudServerProductIds[doc.id]=1;var d=doc.data()||{};d.id=doc.id;list.push(d);});
+  if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+  if(!list.length)return;
+  cloudApplyProducts(list);cloudMirrorLocal();cloudRerender();
+ },function(){});
+ /* admin session persists across reloads */
+ cloudAuth.onAuthStateChanged(function(u){
+  if(u&&String(u.email||"").toLowerCase()===ADMIN_EMAIL){
+   adminAuthed=true;
+   cloudStartAdminOrders();
+   cloudSeedCheck(u.uid);
+   if((location.hash||"").toLowerCase()==="#admin"&&$("adminLoginView").classList.contains("active")){
+    renderAdmin();showAdminScreen("dashboard");showView("adminView");
+   }
+  }else{
+   adminAuthed=false;
+   if(cloudOrdersUnsub){cloudOrdersUnsub();cloudOrdersUnsub=null;}
+  }
+ });
+ return true;
+}
+/* first admin login on an empty server: seed it with this device's shop,
+   so the owner's numbers/products/banners become everyone's shop.
+   Also rescues the case where the server was seeded with placeholder
+   numbers but this device holds the real ones. */
+function cloudSeedCheck(uid){
+ if(!cloudDB||cloudSeedCheckedFor===uid)return;
+ cloudSeedCheckedFor=uid;
+ Promise.all([
+  cloudDB.collection("shop").doc("store").get(),
+  cloudDB.collection("products").limit(1).get()
+ ]).then(function(res){
+  var storeSnap=res[0],prodSnap=res[1];
+  var serverSettings=storeSnap.exists?(storeSnap.data()||{}).settings||{}:{};
+  var serverPlaceholder=isPlaceholderValue(serverSettings.bkash)&&isPlaceholderValue(serverSettings.nagad);
+  var localReal=!isPlaceholderValue(settings.bkash)||!isPlaceholderValue(settings.nagad)||!isPlaceholderValue(settings.whatsapp);
+  if(!storeSnap.exists||prodSnap.empty||(serverPlaceholder&&localReal)){
+   window.__cloudSyncStore(true).then(function(){
+    toast("☁ দোকানের সব তথ্য সার্ভারে উঠে গেছে — এখন সব কাস্টমার এটাই দেখতে পাবে ✓");
+   }).catch(function(){});
+  }
+ }).catch(function(){});
+}
+/* write shop + products to Firestore (admin only). Debounced so a burst
+   of saves becomes one server write; honest toast on success/failure. */
+window.__cloudSyncStore=function(immediate){
+ if(!adminAuthed)return Promise.resolve(false);
+ if(!cloudInit()||!cloudIsAdmin()){
+  setSyncStatus("⚠ অফলাইন / Admin লগইন নেই — পরিবর্তন শুধু এই ব্রাউজারে সেভ হয়েছে, সার্ভারে যায়নি।");
+  toast("⚠ সার্ভারে সেভ হয়নি (অফলাইন) — শুধু এই ব্রাউজারে সেভ হয়েছে");
+  return Promise.reject(new Error("offline"));
+ }
+ return new Promise(function(resolve,reject){
+  cloudSyncWaiters.push({resolve:resolve,reject:reject});
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer=setTimeout(cloudDoSync,immediate?0:650);
+ });
+};
+function cloudDoSync(){
+ var waiters=cloudSyncWaiters;cloudSyncWaiters=[];
+ function done(ok,err){
+  waiters.forEach(function(w){if(ok)w.resolve(true);else w.reject(err||new Error("sync failed"));});
+ }
+ if(!cloudIsAdmin()){done(false);return;}
+ var sv=cloudClone(settings);delete sv.adminPass;sv.adminEmail=ADMIN_EMAIL;
+ var storeDoc={settings:sv,banners:cloudClone(banners),coupons:cloudClone(coupons),
+  reviews:cloudClone(reviews),cats:cloudClone(CATS),orderSeq:orderSeq,
+  clientId:cloudClientId,updatedAt:Date.now(),updatedBy:ADMIN_EMAIL};
+ var storeSize=JSON.stringify(storeDoc).length;
+ if(storeSize>900000){
+  setSyncStatus("⚠ ব্যানার/ছবি বেশি বড় — সার্ভারে সেভ হয়নি। ছোট ছবি দিয়ে আবার সেভ করুন।");
+  toast("⚠ ছবি বেশি বড় বলে সার্ভারে সেভ হয়নি — ছোট ছবি দিন");
+  done(false);return;
+ }
+ setSyncStatus("☁ সার্ভারে সেভ হচ্ছে…");
+ var batch=cloudDB.batch();
+ batch.set(cloudDB.collection("shop").doc("store"),storeDoc);
+ var currentIds={};
+ products.forEach(function(pr,i){
+  currentIds[pr.id]=1;
+  var doc=cloudClone(pr);doc.sortOrder=i;delete doc.id;
+  batch.set(cloudDB.collection("products").doc(String(pr.id)),doc);
+ });
+ Object.keys(cloudServerProductIds).forEach(function(id){
+  if(!currentIds[id])batch.delete(cloudDB.collection("products").doc(id));
+ });
+ batch.commit().then(function(){
+  cloudServerProductIds=currentIds;
+  var t=new Date().toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"});
+  setSyncStatus("☁ সার্ভারে সেভ হয়েছে ("+t+") — সব কাস্টমার নতুনটাই দেখতে পাবে।");
+  toast("☁ সার্ভারে সেভ হয়েছে — সবাই নতুনটা দেখতে পাবে ✓");
+  done(true);
+ }).catch(function(err){
+  setSyncStatus("⚠ সার্ভারে সেভ হয়নি — ইন্টারনেট দেখে আবার সেভ করুন। পরিবর্তন এই ব্রাউজারে আছে।");
+  toast("⚠ সার্ভারে সেভ হয়নি — ইন্টারনেট দেখে আবার সেভ করুন");
+  done(false,err);
+ });
+}
+/* customer checkout -> orders collection (anyone may create) */
+window.__cloudCreateOrder=function(order){
+ if(!cloudInit()||!cloudDB){
+  toast("⚠ অর্ডার সার্ভারে পাঠানো যায়নি (অফলাইন) — WhatsApp-এ অর্ডারের তথ্য জানান");
+  return;
+ }
+ var doc=cloudClone(order);
+ doc.customerEmail=String(order.email||"").toLowerCase();
+ doc.accountEmail=String(order.accountEmail||"").toLowerCase();
+ doc.statusLabel="Pending Verification";
+ doc.createdAt=Date.now();
+ if(doc.shot&&doc.shot.length>700000){doc.shot="";doc.shotOmitted=true;}
+ cloudDB.collection("orders").add(doc).then(function(ref){
+  order._docId=ref.id;cloudMirrorLocal();
+ }).catch(function(){
+  toast("⚠ অর্ডার সার্ভারে পাঠানো যায়নি — WhatsApp-এ অর্ডার নং "+order.no+" জানান");
+ });
+};
+/* admin: live orders from every customer */
+function cloudMergeOrders(serverOrders){
+ var byKey={};
+ orders.forEach(function(o){byKey[o.no+"|"+(o.ts||0)]=o;});
+ serverOrders.forEach(function(so){
+  if(["pending","approved","delivered","rejected"].indexOf(so.status)===-1)so.status="pending";
+  if(!(typeof so.shot==="string"&&/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=\s]+$/.test(so.shot)))so.shot="";
+  if(!Array.isArray(so.items))so.items=[];
+  var k=so.no+"|"+(so.ts||0);
+  if(byKey[k]){Object.assign(byKey[k],so);}
+  else{orders.push(so);byKey[k]=so;}
+ });
+ orders.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+}
+function cloudStartAdminOrders(){
+ if(!cloudDB||cloudOrdersUnsub)return;
+ cloudOrdersUnsub=cloudDB.collection("orders").orderBy("ts","desc").limit(200)
+ .onSnapshot(function(snap){
+  var list=[];
+  snap.forEach(function(doc){var d=doc.data()||{};d._docId=doc.id;list.push(d);});
+  cloudMergeOrders(list);cloudMirrorLocal();
+  var ae=document.activeElement;
+  var typing=ae&&$("adminView").contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+  if(adminAuthed&&!typing)renderAdmin();
+  if($("ordersView").classList.contains("active"))renderOrders();
+  if(typeof updateOrdersBadge==="function")updateOrdersBadge();
+ },function(){});
+}
+/* admin approve / reject / deliver -> Firestore */
+window.__cloudUpdateOrder=function(no){
+ if(!cloudInit()||!cloudIsAdmin())return;
+ var o=null;orders.forEach(function(x){if(x.no===no)o=x;});
+ if(!o)return;
+ var upd={status:o.status,rejectReason:o.rejectReason||"",updatedAt:Date.now()};
+ if(o.expiry)upd.expiry=o.expiry;
+ function fail(){toast("⚠ অর্ডারের অবস্থা সার্ভারে সেভ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন");}
+ if(o._docId){
+  cloudDB.collection("orders").doc(o._docId).update(upd).catch(fail);
+ }else{
+  cloudDB.collection("orders").where("no","==",no).limit(1).get().then(function(snap){
+   if(snap.empty)return;
+   var doc=snap.docs[0];o._docId=doc.id;
+   return doc.ref.update(upd);
+  }).catch(fail);
+ }
+};
+/* customer Orders screen: also pull own orders from server (by Gmail).
+   Rules may not allow this yet — fail silently, local orders still show. */
+window.__cloudFetchMyOrders=function(){
+ if(!user||!user.email||cloudMyOrdersBusy)return;
+ if(Date.now()-cloudMyOrdersAt<20000)return;
+ if(!cloudInit()||!cloudDB)return;
+ cloudMyOrdersBusy=true;cloudMyOrdersAt=Date.now();
+ cloudDB.collection("orders").where("customerEmail","==",String(user.email).toLowerCase()).limit(50).get()
+ .then(function(snap){
+  cloudMyOrdersBusy=false;
+  if(snap.empty)return;
+  var list=[];
+  snap.forEach(function(doc){var d=doc.data()||{};d._docId=doc.id;list.push(d);});
+  var before=orders.length;
+  cloudMergeOrders(list);cloudMirrorLocal();
+  if($("ordersView").classList.contains("active"))renderOrders();
+  if(typeof updateOrdersBadge==="function")updateOrdersBadge();
+ }).catch(function(){cloudMyOrdersBusy=false;});
+};
+/* admin login via Firebase Auth; first time creates the account */
+window.__adminFirebaseLogin=function(gmail,entered,confirm){
+ if(!cloudInit()||!cloudAuth)return Promise.reject("সার্ভারের সাথে যোগাযোগ হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
+ return cloudAuth.signInWithEmailAndPassword(gmail,entered).then(function(){return true;})
+ .catch(function(err){
+  var code=err&&err.code||"";
+  if(code==="auth/user-not-found"||code==="auth/invalid-credential"||code==="auth/invalid-login-credentials"){
+   if(!confirm)return Promise.reject("Gmail অথবা পাসওয়ার্ড ঠিক নয়। প্রথমবার হলে একই পাসওয়ার্ড Confirm Password-এও লিখুন — অ্যাকাউন্ট তৈরি হয়ে যাবে।");
+   return cloudAuth.createUserWithEmailAndPassword(gmail,entered).then(function(){return true;})
+   .catch(function(err2){
+    var c2=err2&&err2.code||"";
+    if(c2==="auth/email-already-in-use")return Promise.reject("পাসওয়ার্ড ঠিক নয় — আবার চেষ্টা করুন।");
+    if(c2==="auth/weak-password")return Promise.reject("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    if(c2==="auth/network-request-failed")return Promise.reject("ইন্টারনেট সংযোগ নেই — সংযোগ ঠিক করে আবার চেষ্টা করুন।");
+    return Promise.reject("লগইন হয়নি — আবার চেষ্টা করুন।");
+   });
+  }
+  if(code==="auth/wrong-password")return Promise.reject("পাসওয়ার্ড ঠিক নয় — আবার চেষ্টা করুন।");
+  if(code==="auth/too-many-requests")return Promise.reject("অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+  if(code==="auth/network-request-failed")return Promise.reject("ইন্টারনেট সংযোগ নেই — সংযোগ ঠিক করে আবার চেষ্টা করুন।");
+  return Promise.reject("লগইন হয়নি — আবার চেষ্টা করুন।");
+ });
+};
+window.__adminFirebaseLogout=function(){
+ cloudSeedCheckedFor=null;
+ if(cloudAuth)cloudAuth.signOut().catch(function(){});
+};
+window.__adminChangePassword=function(newPass){
+ if(!cloudAuth||!cloudAuth.currentUser)return;
+ cloudAuth.currentUser.updatePassword(newPass).then(function(){
+  toast("🔑 Admin পাসওয়ার্ড সার্ভারেও বদলে গেছে ✓");
+ }).catch(function(){
+  toast("⚠ পাসওয়ার্ড সার্ভারে বদলায়নি — লগআউট করে আবার লগইন করে তারপর বদলান");
+ });
+};
+
 /* ---------- init ---------- */
 restoreSession();
 renderBanners();
@@ -4243,6 +4546,7 @@ renderAccount();
 renderOrders();
 window.addEventListener("hashchange",routeFromHash);
 routeFromHash();
+if(!cloudInit())window.addEventListener("load",function(){cloudInit();});
 </script>
 </body>
 </html>
