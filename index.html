@@ -706,6 +706,126 @@ section[id],.panel[id],#catSections{scroll-margin-top:168px}
 }
 @media(min-width:769px){.menu-drawer{display:none!important}}
 
+/* ===== Compact phone sizes (reference proportions) ===== */
+@media(max-width:768px){
+ body{font-size:14px;padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .wrap{padding-left:10px;padding-right:10px}
+ section[id],.panel[id],#catSections{scroll-margin-top:102px}
+ /* slim header + slim search pill */
+ .header-in{grid-template-columns:40px 1fr auto;gap:5px 7px;padding-top:6px;padding-bottom:7px}
+ .hamburger{width:40px;height:40px}
+ .hamburger svg{width:20px;height:20px}
+ .logo{gap:7px}
+ .logo-mark{width:35px;height:35px;font-size:13.5px;border-radius:10px}
+ .logo-name{font-size:17.5px}
+ .header-actions{gap:7px}
+ .login-btn,.cart-btn{width:40px;height:40px}
+ .searchbox input{height:38px;font-size:13.5px;padding:0 50px 0 15px;border-width:1.5px}
+ .search-btn{width:42px;height:31px;top:3.5px;right:4px}
+ .search-btn svg{width:16px;height:16px}
+ /* hero banner ~2.05:1 */
+ .hero{padding-top:8px;padding-bottom:0}
+ .hero-grid{gap:10px}
+ .slider{border-radius:14px;aspect-ratio:2.05/1;min-height:0}
+ .slide.on{height:100%;min-height:0;aspect-ratio:auto;align-items:center}
+ .slide-copy{padding:12px 14px 20px 26px;max-width:78%}
+ .slide-chip{font-size:10px;padding:3px 9px}
+ .slide-copy h1{font-size:20px;line-height:1.16;margin:7px 0 5px}
+ .slide-copy p{display:none}
+ .slide-price{margin:5px 0 9px;gap:7px}
+ .slide-price .now{font-size:22px}
+ .slide-price .old{font-size:13px}
+ .slide-price .per{font-size:11.5px}
+ .slide-copy .btn{padding:8px 18px;min-height:36px;font-size:13.5px}
+ .slide-art{width:23%;right:11px;border-radius:11px}
+ .slider-dots{bottom:7px;gap:5px}
+ .slider-dots button{width:7px;height:7px}
+ .slider-dots button.on{width:20px}
+ .slider-arrow{display:grid;width:28px;height:28px;font-size:17px;top:50%;bottom:auto;transform:translateY(-50%);background:rgba(10,8,40,.35);border:0}
+ .slider-arrow.prev{left:5px;right:auto}
+ .slider-arrow.next{right:5px}
+ /* flash offer: compact, image fills left full height */
+ .offer-card{flex-direction:row;align-items:stretch;border-radius:14px;padding:10px;gap:11px}
+ .offer-img{width:37%;height:auto;min-height:0;aspect-ratio:auto;align-self:stretch;object-fit:cover;margin:0;border-radius:11px;flex-shrink:0}
+ .offer-body{align-items:flex-start;text-align:left;justify-content:center;min-width:0}
+ .offer-body .offer-tag{align-self:flex-start}
+ .offer-tag{font-size:10.5px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+ .offer-card h2{font-size:20px;margin:7px 0 1px}
+ .offer-card .offer-sub{font-size:11.5px}
+ .offer-price{margin-top:4px;text-align:left}
+ .offer-price .now{font-size:27px}
+ .offer-price .old{font-size:13px;margin-left:5px}
+ .offer-per{font-size:11.5px;margin-left:4px}
+ .countdown{gap:5px;margin:8px 0 9px;justify-content:flex-start}
+ .countdown div{min-width:47px;padding:4px 2px 3px;border-radius:8px}
+ .countdown b{font-size:17px}
+ .countdown span{font-size:10.5px}
+ .offer-card .btn{width:100%;padding:9px;font-size:15px;min-height:43px}
+ /* no trust tiles on phone */
+ .trust{display:none}
+ /* sections */
+ section.block{padding:15px 0 2px}
+ .sec-head{margin-bottom:11px;gap:10px}
+ .sec-head h2,.flash-head h2{font-size:18px;border-left-width:4px;padding-left:9px}
+ .sec-head p{font-size:12.5px;margin-top:3px}
+ .view-all{padding:6px 13px;font-size:11.5px;min-height:32px}
+ .flash-head{gap:9px;margin-bottom:11px}
+ .flash-timer div{min-width:34px;font-size:14px;padding:4px 2px;border-radius:7px}
+ /* best selling: 3 square cards visible */
+ .best-box{padding:12px 0 12px 10px;border-radius:14px}
+ .best-box .sec-head{padding-right:10px;margin-bottom:10px!important}
+ .best-grid{display:flex;overflow-x:auto;align-items:flex-start;gap:9px;padding:1px 10px 4px 0}
+ .mini-card{flex:0 0 31.2%;height:auto;padding:7px;border-radius:12px}
+ .mini-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:9px}
+ .mini-card h3{font-size:12.5px;line-height:1.32;min-height:33px;margin:7px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .mini-card .m-price{font-size:13.5px}
+ .mini-card .m-old{display:inline;font-size:11px;margin-right:4px}
+ /* product grid: compact 2-col */
+ .grid,.flash-grid{gap:10px}
+ .card{border-radius:13px}
+ .card-imgwrap img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+ .save-badge{font-size:10px;padding:3px 8px 3px 7px;top:8px}
+ .heart-btn{width:30px;height:30px;top:7px;right:7px}
+ .card-body{padding:9px 9px 11px;gap:4px}
+ .card h3{font-size:13px;min-height:35px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .stars,.stock-line{display:none}
+ .sold-bar{height:6px}
+ .sold-txt{font-size:10.5px}
+ .price-row{flex-direction:column;gap:5px}
+ .price{font-size:16.5px}
+ .old-price{font-size:12px;margin-right:4px}
+ .fast-pill{font-size:10.5px;padding:3px 9px}
+ .card-actions{margin-top:6px}
+ .order-btn{font-size:13.5px;padding:8px 5px;min-height:39px}
+ /* smaller headings below the fold too */
+ .course-copy{padding:20px 16px}
+ .course-copy h2{font-size:24px}
+ .course-art{min-height:190px}
+ .page-head h2{font-size:26px}
+ .why-card,.step,.review{padding:16px}
+ .why-card h3,.step h3{font-size:16px}
+ /* floating WhatsApp: small, clear of bottom nav */
+ .wa-float{width:46px;height:46px;right:11px;bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .wa-float svg{width:24px;height:24px}
+ /* slim bottom nav */
+ .bottom-nav button{padding:5px 2px 4px;font-size:11.5px;gap:2px;min-height:56px}
+ .bottom-nav button svg{width:21px;height:21px}
+ .bn-wa-ico{width:26px;height:26px}
+ .bn-wa-ico svg{width:16px;height:16px}
+}
+@media(max-width:400px){
+ .logo-name{font-size:16.5px}
+ .logo-mark{width:33px;height:33px}
+ .slide-copy h1{font-size:19px}
+ .offer-img{width:35%}
+ .offer-tag{font-size:10px;padding:4px 8px}
+ .offer-card h2{font-size:19px}
+ .countdown div{min-width:44px}
+ .countdown b{font-size:16px}
+ .mini-card{flex-basis:31.6%}
+ .card h3{font-size:12.5px}
+}
+
 </style>
 </head>
 <body>
@@ -722,7 +842,7 @@ section[id],.panel[id],#catSections{scroll-margin-top:168px}
    <span><span class="logo-name">SM <span class="grad-text">Tech Shop</span></span><br><span class="logo-tag">Premium Subscriptions &amp; Courses in Bangladesh</span></span>
   </a>
   <div class="searchbox">
-   <input id="searchInput" type="search" placeholder="Search for products… CapCut, ChatGPT, Canva" autocomplete="off" aria-label="প্রোডাক্ট খুঁজুন">
+   <input id="searchInput" type="search" placeholder="Search products… CapCut, ChatGPT" autocomplete="off" aria-label="প্রোডাক্ট খুঁজুন">
    <button class="search-btn" id="searchBtn" aria-label="খুঁজুন"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21" stroke-linecap="round"/></svg></button>
    <div class="suggest" id="suggestBox"></div>
   </div>
