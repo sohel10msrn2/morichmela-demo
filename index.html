@@ -1111,6 +1111,16 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
 .admin-detail-panel{max-width:920px;margin:0 auto 60px}
 @media(max-width:680px){.admin-head-actions{margin-left:0}.auth-card{padding:22px 18px;margin-top:20px}}
 
+/* ===== Floating WhatsApp button (shop pages only; NOT in bottom nav) ===== */
+.wa-float{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:84;width:58px;height:58px;border:0;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.45),0 4px 12px rgba(11,16,38,.22);transition:transform .15s,box-shadow .15s}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,211,102,.52),0 6px 14px rgba(11,16,38,.22)}
+.wa-float:active{transform:translateY(0)}
+html.admin-boot .wa-float,body.admin-mode .wa-float{display:none!important}
+@media(max-width:768px){
+ .wa-float{right:14px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}}
+
 /* ===== Bottom nav 5 buttons + Orders + Profile ===== */
 .bottom-nav .bn-avatar{width:25px;height:25px;border-radius:50%;background:var(--grad);color:#fff;display:none;place-items:center;font-size:12px;font-weight:800;overflow:hidden;flex-shrink:0}
 .bottom-nav .bn-avatar img{width:100%;height:100%;object-fit:cover}
@@ -1840,6 +1850,8 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
   </div>
  </div>
 </div>
+
+<button class="wa-float" id="waFloatBtn" type="button" aria-label="WhatsApp-এ মেসেজ করুন" title="WhatsApp-এ মেসেজ করুন"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
 
 <nav class="bottom-nav" aria-label="মোবাইল নেভিগেশন">
  <button id="bnMenu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
@@ -3948,6 +3960,8 @@ $("bnHome").onclick=function(){bnActive("bnHome");setCategory("all");if(location
 $("bnOrders").onclick=function(){bnActive("bnOrders");openOrders();};
 $("bnCart").onclick=function(){bnActive("bnCart");openCart();};
 $("bnProfile").onclick=function(){bnActive("bnProfile");openProfile();};
+/* floating WhatsApp: opens chat with the admin number from settings */
+$("waFloatBtn").onclick=function(){waOrder("সাপোর্ট দরকার");};
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){closeCart();closeMenu();document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});}
 });
