@@ -1727,7 +1727,14 @@ html.admin-boot .wa-float,body.admin-mode .wa-float{display:none!important}
      <div class="field"><label for="setAdminEmail">Admin Gmail (লগইনের জন্য)</label><input id="setAdminEmail" type="email" autocomplete="off" placeholder="you@gmail.com"><div class="hint">Admin Panel-এ ঢুকতে এই Gmail আর পাসওয়ার্ড লাগবে।</div></div>
      <div class="field"><label for="setAdminPass">Admin পাসওয়ার্ড বদলান</label><input id="setAdminPass" type="password" placeholder="খালি রাখলে আগেরটাই থাকবে"></div>
      <button class="btn btn-grad" id="saveSettingsBtn" style="width:100%;padding:13px">সেটিংস সেভ করুন</button>
-     <button class="btn" id="resetStoreBtn" style="width:100%;margin-top:8px;color:var(--red)">সবকিছু ডিফল্টে ফিরিয়ে নিন (Reset)</button>
+     <div style="border:2px dashed #a5b4fc;border-radius:16px;padding:16px;margin-top:18px;background:#f5f7ff">
+      <h4 style="font-size:17px;margin-bottom:8px">💾 সেটিংস ব্যাকআপ</h4>
+      <p style="color:var(--muted);font-weight:600;font-size:14px;line-height:1.65;margin-bottom:13px">আপনার সব সেটিংস — bKash/Nagad নম্বর, USDT অ্যাড্রেস, WhatsApp, প্রোডাক্ট, ব্যানার, অর্ডার — এই ব্রাউজারেই স্থায়ীভাবে সেভ থাকে, ওয়েবসাইট আপডেট হলেও মুছবে না। তবু মাঝে মাঝে ব্যাকআপ ফাইল ডাউনলোড করে রাখুন; ফোন/ব্রাউজার বদলালে ওই ফাইল থেকে সব ফিরিয়ে আনা যাবে। ব্যাকআপ ফাইলে Admin পাসওয়ার্ডও থাকে — ফাইলটা নিজের কাছে নিরাপদে রাখুন, কাউকে পাঠাবেন না।</p>
+      <button class="btn btn-grad" id="exportBackupBtn" style="width:100%;padding:13px">⬇ সেটিংস ব্যাকআপ ডাউনলোড</button>
+      <button class="btn" id="importBackupBtn" style="width:100%;padding:13px;margin-top:9px;color:var(--violet);border:2px solid #c7d2fe">⬆ ব্যাকআপ থেকে ফিরিয়ে আনুন</button>
+      <input type="file" id="importBackupFile" accept=".json,application/json" hidden>
+     </div>
+     <button class="btn" id="resetStoreBtn" style="width:100%;margin-top:14px;color:var(--red)">সবকিছু ডিফল্টে ফিরিয়ে নিন (Reset)</button>
     </div>
    </div>
   </div>
@@ -2005,31 +2012,174 @@ var editingPid = null;
 var orderFilter = "pending";
 orders.forEach(function(o,i){o.ts=Date.now()-(i+1)*3600000; if(o.status==="delivered")o.expiry=Date.now()+5*86400000;});
 products.forEach(function(pr){if(BEST_IDS.indexOf(pr.id)>-1)pr.best=true;});
-/* ---------- persistent store (this browser) ---------- */
+/* ---------- persistent store (this browser) ----------
+   ONE stable key forever: smtechshop_store_v1 — never rename it, or the
+   owner's saved payment numbers/address/settings would be orphaned.
+   A mirror copy is kept under smtechshop_store_backup_v1 so a corrupted
+   or cleared main copy can be recovered. Saved data is merged over the
+   defaults field-by-field, and a placeholder/default value can NEVER
+   overwrite a real owner-set value. */
 var STORE_KEY="smtechshop_store_v1";
+var STORE_BACKUP_KEY="smtechshop_store_backup_v1";
+var ACCOUNTS_KEY="smtechshop_accounts_v1";
+var ACCOUNTS_BACKUP_KEY="smtechshop_accounts_backup_v1";
+var SESSION_KEY="smtechshop_session_v1";
+var storeSaveFailed=false;
+function isPlaceholderValue(v){
+ if(v==null)return true;
+ if(typeof v==="string"){
+  var s=v.trim();
+  if(!s)return true;
+  if(/^01[xX]+$/.test(s))return true;      /* 01XXXXXXXXX */
+  if(/^0x0+$/.test(s))return true;          /* 0x0000...0 */
+  if(/^[xX]+$/.test(s))return true;
+ }
+ return false;
+}
+function isPlainObj(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
+/* Deep-merge a saved value over the current one. The saved (owner-set)
+   value wins — except a placeholder/empty saved value never replaces a
+   real current value. Unknown/extra fields are kept, never dropped. */
+function mergeSavedValue(current,saved){
+ if(saved===undefined)return current;
+ if(isPlainObj(current)&&isPlainObj(saved)){
+  var out={};
+  Object.keys(current).forEach(function(k){out[k]=current[k];});
+  Object.keys(saved).forEach(function(k){out[k]=mergeSavedValue(out[k],saved[k]);});
+  return out;
+ }
+ if(isPlaceholderValue(saved)&&!isPlaceholderValue(current))return current;
+ return saved;
+}
+var DEFAULT_PRODUCT_IDS={};
+products.forEach(function(p){DEFAULT_PRODUCT_IDS[p.id]=1;});
+function mergeListByKey(current,saved,key,keepCurrentOnly){
+ if(!Array.isArray(saved))return current;
+ var byKey={},out=[];
+ (current||[]).forEach(function(item){if(item&&item[key]!=null)byKey[item[key]]=item;});
+ saved.forEach(function(item){
+  if(!item||typeof item!=="object")return;
+  var base=(item[key]!=null&&byKey[item[key]])?byKey[item[key]]:null;
+  out.push(base?mergeSavedValue(base,item):item);
+  if(item[key]!=null)delete byKey[item[key]];
+ });
+ if(keepCurrentOnly){
+  /* records recovered from another saved copy are kept — merging must
+     never lose owner data. Built-in default products are not kept this
+     way, so a product the owner deleted stays deleted. */
+  Object.keys(byKey).forEach(function(k){
+   if(key==="id"&&DEFAULT_PRODUCT_IDS[k])return;
+   out.push(byKey[k]);
+  });
+ }
+ return out;
+}
+function mergeBanners(current,saved,keepCurrentOnly){
+ if(!Array.isArray(saved))return current;
+ if(!keepCurrentOnly)return saved;
+ var seen={},out=[];
+ saved.forEach(function(b){seen[(b.title||"")+"|"+(b.img||"")]=1;out.push(b);});
+ (current||[]).forEach(function(b){
+  if(!seen[(b.title||"")+"|"+(b.img||"")])out.push(b);
+ });
+ return out;
+}
+function normalizeStoreData(d){
+ if(!isPlainObj(d))return null;
+ if(isPlainObj(d.store))d=d.store; /* wrapped backup file */
+ if(!d.settings&&!d.products&&!d.orders){
+  /* flat settings object saved by a very old version */
+  if(d.bkash||d.nagad||d.usdt||d.whatsapp||d.adminEmail)return {settings:d};
+  return null;
+ }
+ return d;
+}
+/* Apply one saved store copy over the in-memory state, preserving every
+   owner-set value. The first saved copy replaces the built-in defaults
+   (so deletions stick); later copies union with what was recovered, so
+   no record is lost. `authoritative` (the main key) may legitimately
+   hold empty lists (owner deleted everything). */
+var storeListsLoaded=false;
+function applyStoreData(raw,authoritative){
+ var d=normalizeStoreData(raw);
+ if(!d)return false;
+ var union=storeListsLoaded;
+ if(isPlainObj(d.settings))settings=mergeSavedValue(settings,d.settings);
+ if(Array.isArray(d.products)&&d.products.length)products=mergeListByKey(products,d.products,"id",union);
+ if(Array.isArray(d.orders)&&(d.orders.length||authoritative))orders=mergeListByKey(orders,d.orders,"no",union&&d.orders.length>0);
+ if(Array.isArray(d.coupons)&&(d.coupons.length||authoritative))coupons=mergeListByKey(coupons,d.coupons,"code",union&&d.coupons.length>0);
+ if(Array.isArray(d.banners)&&(d.banners.length||authoritative))banners=mergeBanners(banners,d.banners,union&&d.banners.length>0);
+ if(Array.isArray(d.reviews)&&(d.reviews.length||authoritative))reviews=mergeListByKey(reviews,d.reviews,"id",union&&d.reviews.length>0);
+ if(isPlainObj(d.cats)&&Object.keys(d.cats).length)CATS=union?mergeSavedValue(CATS,d.cats):d.cats;
+ if(d.orderSeq&&Number(d.orderSeq)>orderSeq)orderSeq=Number(d.orderSeq);
+ storeListsLoaded=true;
+ return true;
+}
+function storeSnapshot(){
+ return {products:products,settings:settings,orders:orders,coupons:coupons,banners:banners,reviews:reviews,cats:CATS,orderSeq:orderSeq,savedAt:Date.now()};
+}
 function saveStore(){
- try{localStorage.setItem(STORE_KEY,JSON.stringify({products:products,settings:settings,orders:orders,coupons:coupons,banners:banners,reviews:reviews,cats:CATS,orderSeq:orderSeq}));}catch(e){}
+ var payload;
+ try{payload=JSON.stringify(storeSnapshot());}catch(e){storeSaveFailed=true;return false;}
+ try{
+  localStorage.setItem(STORE_KEY,payload);
+ }catch(e){
+  /* Browser storage full: free the mirror copy and retry once, so the
+     owner's settings still land in the main key. */
+  try{
+   localStorage.removeItem(STORE_BACKUP_KEY);
+   localStorage.setItem(STORE_KEY,payload);
+  }catch(e2){
+   storeSaveFailed=true;
+   if(typeof toast==="function")toast("⚠ সেভ হয়নি — ব্রাউজারের জায়গা শেষ। বড় ছবি/ব্যানার কমিয়ে আবার সেভ করুন।");
+   return false;
+  }
+ }
+ storeSaveFailed=false;
+ try{localStorage.setItem(STORE_BACKUP_KEY,payload);}catch(e){/* mirror is best-effort */}
+ return true;
+}
+function readStoreKey(key){
+ try{
+  var raw=localStorage.getItem(key);
+  if(!raw)return null;
+  return JSON.parse(raw);
+ }catch(e){return null;}
+}
+function legacyStoreKeys(){
+ var keys=[];
+ try{
+  for(var i=0;i<localStorage.length;i++){
+   var k=localStorage.key(i);
+   if(!k)continue;
+   if(k===STORE_KEY||k===STORE_BACKUP_KEY||k===ACCOUNTS_KEY||k===ACCOUNTS_BACKUP_KEY||k===SESSION_KEY)continue;
+   if(/smtech|morich|demo-shop|demotech/i.test(k))keys.push(k);
+  }
+ }catch(e){}
+ return keys;
 }
 function loadStore(){
- try{
-  var raw=localStorage.getItem(STORE_KEY); if(!raw)return;
-  var d=JSON.parse(raw); if(!d)return;
-  if(d.products&&d.products.length)products=d.products;
-  if(d.settings){settings=Object.assign(settings,d.settings);
-   var keepKeys={bkash:1,bkashType:1,bkashOn:1,bkashNote:1,nagad:1,nagadType:1,nagadOn:1,nagadNote:1,usdt:1,usdtRate:1,usdtOn:1,whatsapp:1,waGroup:1,telegram:1,facebook:1,shopName:1,tagline:1,announce:1,email:1,address:1,hours:1,flashId:1,flashHours:1,flashEnd:1,adminEmail:1,adminPass:1,googleClientId:1};
-   Object.keys(settings).forEach(function(k){if(!keepKeys[k])delete settings[k];});
-   if(settings.bkashOn===undefined)settings.bkashOn=true;
-   if(settings.nagadOn===undefined)settings.nagadOn=true;
-   if(settings.usdtOn===undefined)settings.usdtOn=true;
-   if(!settings.bkashNote)settings.bkashNote="";
-   if(!settings.nagadNote)settings.nagadNote="";}
-  if(d.orders)orders=d.orders;
-  if(d.coupons)coupons=d.coupons;
-  if(d.banners&&d.banners.length)banners=d.banners;
-  if(d.reviews)reviews=d.reviews;
-  if(d.cats&&Object.keys(d.cats).length)CATS=d.cats;
-  if(d.orderSeq)orderSeq=d.orderSeq;
- }catch(e){}
+ var recovered=false;
+ /* 1) any old-version keys first (oldest data), migrated into the stable key */
+ var legacy=legacyStoreKeys().map(function(k){return {key:k,data:readStoreKey(k)};})
+  .filter(function(x){return x.data;})
+  .sort(function(a,b){return ((a.data&&a.data.savedAt)||0)-((b.data&&b.data.savedAt)||0);});
+ legacy.forEach(function(x){if(applyStoreData(x.data,false))recovered=true;});
+ /* 2) mirror copy, then 3) the main key last (newest wins). Placeholder
+    protection means a wiped/default main copy cannot erase real values
+    recovered from the mirror or an old key. */
+ var backup=readStoreKey(STORE_BACKUP_KEY);
+ if(backup&&applyStoreData(backup,false))recovered=true;
+ var main=readStoreKey(STORE_KEY);
+ if(main)applyStoreData(main,true);
+ if(settings.bkashOn===undefined)settings.bkashOn=true;
+ if(settings.nagadOn===undefined)settings.nagadOn=true;
+ if(settings.usdtOn===undefined)settings.usdtOn=true;
+ if(settings.bkashNote==null)settings.bkashNote="";
+ if(settings.nagadNote==null)settings.nagadNote="";
+ /* persist migrated/recovered data into the one stable key right away;
+    on a truly fresh visit write nothing (never stamp defaults over data) */
+ if(recovered)saveStore();
 }
 loadStore();
 function visibleProducts(){return products.filter(function(pr){return !pr.hidden;});}
@@ -2060,7 +2210,12 @@ function basePlan(p){return p.plans[0];}
 function savePct(plan){if(!plan.old||plan.old<=plan.price)return 0;return Math.round((1-plan.price/plan.old)*100);}
 function stars(r,rev){var full=Math.round(r);var s="";for(var i=0;i<5;i++)s+=i<full?"★":"☆";return '<span class="stars">'+s+' <small>'+r.toFixed(1)+' ('+rev+')</small></span>';}
 var toastTimer=null;
-function toast(msg){var t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},1800);}
+function toast(msg){var t=$("toast");if(!t)return;
+ /* never claim "saved" when the browser actually refused the save */
+ if(storeSaveFailed&&/সেভ হয়েছে|যোগ হয়েছে|আপডেট হয়েছে/.test(msg)&&msg.indexOf("⚠")!==0)
+  msg="⚠ সেভ হয়নি — ব্রাউজারের জায়গা শেষ। বড় ছবি/ব্যানার কমিয়ে আবার সেভ করুন।";
+ t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){t.classList.remove("show");},storeSaveFailed?4200:1800);}
 function showView(name){
  ["shopView","categoryView","productView","cartView","checkoutView","successView","infoView","authView","adminLoginView","adminView","accountView","ordersView","orderDetailView"].forEach(function(v){$(v).classList.toggle("active",v===name);});
  var adminMode=(name==="adminView"||name==="adminLoginView");
@@ -3079,13 +3234,57 @@ function applySettingsToPage(){
 }
 
 
-/* ---------- customer accounts (real login / register) ---------- */
-var ACCOUNTS_KEY="smtechshop_accounts_v1";
-var SESSION_KEY="smtechshop_session_v1";
-function loadAccounts(){
- try{var d=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"[]");return Array.isArray(d)?d:[];}catch(e){return [];}
+/* ---------- customer accounts (real login / register) ----------
+   Same stable-key rule as the store: smtechshop_accounts_v1 forever,
+   with a mirror copy and migration from any old account keys. */
+function mergeAccounts(current,saved){
+ if(!Array.isArray(saved))return current||[];
+ var byEmail={},out=[];
+ (current||[]).forEach(function(a){if(a&&a.email)byEmail[String(a.email).toLowerCase()]=a;});
+ saved.forEach(function(a){
+  if(!a||!a.email)return;
+  var k=String(a.email).toLowerCase();
+  out.push(byEmail[k]?mergeSavedValue(byEmail[k],a):a);
+  delete byEmail[k];
+ });
+ Object.keys(byEmail).forEach(function(k){out.push(byEmail[k]);});
+ return out;
 }
-function saveAccounts(list){try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(list));}catch(e){}}
+function loadAccounts(){
+ var list=[];
+ /* old-version account keys first, then mirror, then main (newest wins) */
+ try{
+  for(var i=0;i<localStorage.length;i++){
+   var k=localStorage.key(i);
+   if(!k||k===ACCOUNTS_KEY||k===ACCOUNTS_BACKUP_KEY)continue;
+   if(/account/i.test(k)&&/smtech|morich|demo/i.test(k)){
+    var old=readStoreKey(k);
+    if(Array.isArray(old))list=mergeAccounts(list,old);
+   }
+  }
+ }catch(e){}
+ var mirror=readStoreKey(ACCOUNTS_BACKUP_KEY);
+ if(Array.isArray(mirror))list=mergeAccounts(list,mirror);
+ var main=readStoreKey(ACCOUNTS_KEY);
+ if(Array.isArray(main))list=mergeAccounts(list,main);
+ return list;
+}
+function saveAccounts(list){
+ var payload;
+ try{payload=JSON.stringify(list);}catch(e){return false;}
+ try{localStorage.setItem(ACCOUNTS_KEY,payload);}
+ catch(e){
+  try{
+   localStorage.removeItem(ACCOUNTS_BACKUP_KEY);
+   localStorage.setItem(ACCOUNTS_KEY,payload);
+  }catch(e2){
+   if(typeof toast==="function")toast("⚠ অ্যাকাউন্ট সেভ হয়নি — ব্রাউজারের জায়গা শেষ।");
+   return false;
+  }
+ }
+ try{localStorage.setItem(ACCOUNTS_BACKUP_KEY,payload);}catch(e){}
+ return true;
+}
 function findAccount(email){
  email=String(email||"").trim().toLowerCase();
  var list=loadAccounts();
@@ -3900,9 +4099,46 @@ function saveShopSettings(){
 }
 $("saveSettingsBtn").onclick=saveShopSettings;
 $("saveSocialBtn").onclick=saveShopSettings;
+/* ---------- settings backup: export / import JSON ---------- */
+$("exportBackupBtn").onclick=function(){
+ var backup={app:"SM Tech Shop",type:"settings-backup",version:1,
+  exportedAt:new Date().toISOString(),store:storeSnapshot(),accounts:loadAccounts()};
+ var blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="sm-tech-shop-backup-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ toast("⬇ ব্যাকআপ ফাইল ডাউনলোড হয়েছে — নিরাপদে রেখে দিন ✓");
+};
+$("importBackupBtn").onclick=function(){$("importBackupFile").click();};
+$("importBackupFile").addEventListener("change",function(){
+ var file=this.files&&this.files[0];
+ this.value="";
+ if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  var data;
+  try{data=JSON.parse(reader.result);}catch(e){toast("⚠ এই ফাইলটা পড়া যায়নি — সঠিক ব্যাকআপ (.json) ফাইল বাছুন");return;}
+  var storeData=(data&&data.store)?data.store:data;
+  if(!normalizeStoreData(storeData)){toast("⚠ এই ফাইলে SM Tech Shop-এর ব্যাকআপ পাওয়া যায়নি");return;}
+  askConfirm("ব্যাকআপ থেকে ফিরিয়ে আনবেন?","ব্যাকআপ ফাইলের সেটিংস, প্রোডাক্ট, ব্যানার আর অর্ডার বর্তমান ডেটার সাথে মিলিয়ে বসানো হবে। আপনার বর্তমান আসল নম্বর/অ্যাড্রেস খালি বা ডিফল্ট মান দিয়ে মুছবে না।",false,function(){
+   applyStoreData(storeData,true);
+   if(data&&Array.isArray(data.accounts)&&data.accounts.length)
+    saveAccounts(mergeAccounts(loadAccounts(),data.accounts));
+   var ok=saveStore();
+   applySettingsToPage();renderAll();renderBanners();startSlider();renderAdmin();renderOrders();
+   if(ok)toast("✅ ব্যাকআপ থেকে সব সেটিংস ফিরিয়ে আনা হয়েছে");
+  });
+ };
+ reader.readAsText(file);
+});
 $("resetStoreBtn").onclick=function(){
- askConfirm("সব ডিফল্টে ফিরবেন?","প্রোডাক্ট, অর্ডার, সেটিংস — সব পরিবর্তন মুছে আগের অবস্থায় ফিরে যাবে।",false,function(){
-  try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(ACCOUNTS_KEY);localStorage.removeItem(SESSION_KEY);}catch(e){}
+ askConfirm("সব ডিফল্টে ফিরবেন?","প্রোডাক্ট, অর্ডার, সেটিংস — সব পরিবর্তন মুছে আগের অবস্থায় ফিরে যাবে। আগে ব্যাকআপ ডাউনলোড করে রাখলে পরে ফিরিয়ে আনা যাবে।",false,function(){
+  try{
+   [STORE_KEY,STORE_BACKUP_KEY,ACCOUNTS_KEY,ACCOUNTS_BACKUP_KEY,SESSION_KEY].forEach(function(k){localStorage.removeItem(k);});
+   legacyStoreKeys().forEach(function(k){localStorage.removeItem(k);});
+  }catch(e){}
   location.reload();
  });
 };
