@@ -406,7 +406,6 @@ table.orders td{padding:11px 8px;border-bottom:1px solid #edf0fb;font-weight:600
 .g-btn:hover{border-color:var(--violet);box-shadow:var(--shadow)}
 .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,95px);background:var(--ink);color:#fff;border-radius:18px;padding:13px 22px;font-weight:800;font-size:15px;line-height:1.45;z-index:200;transition:transform .3s;box-shadow:0 14px 36px rgba(11,16,38,.4);max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-.wa-float{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:56px;height:56px;border-radius:50%;background:#22c55e;display:grid;place-items:center;box-shadow:0 14px 32px rgba(34,197,94,.45);border:0}
 .bottom-nav{display:none}
 @media(max-width:1080px){
  .best-grid{grid-template-columns:repeat(3,1fr)}
@@ -453,8 +452,7 @@ table.orders td{padding:11px 8px;border-bottom:1px solid #edf0fb;font-weight:600
  .form-2{grid-template-columns:1fr}
  .course-copy{padding:26px 22px}
  .announce-in{justify-content:center;text-align:center}
- .wa-float{bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;background:#fff;border-top:1px solid var(--border);box-shadow:0 -8px 26px rgba(37,52,140,.12);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;background:#fff;border-top:1px solid var(--border);box-shadow:0 -8px 26px rgba(37,52,140,.12);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
  .bottom-nav button{background:none;border:0;padding:8px 2px 7px;font-size:12px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;min-height:58px}
  .bottom-nav button.on{color:var(--violet)}
  .bottom-nav .bn-count{position:absolute;top:4px;right:calc(50% - 24px);background:var(--red);color:#fff;border-radius:999px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px}
@@ -680,14 +678,11 @@ section[id],.panel[id],#catSections{scroll-margin-top:168px}
  footer a{min-height:40px;display:flex;align-items:center}
  .footer-bottom{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  /* floating WA above bottom nav */
- .wa-float{width:52px;height:52px;right:13px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  /* bottom nav: Menu / Home / WhatsApp / Cart */
- .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;background:#fff;border-top:1px solid var(--border);box-shadow:0 -8px 26px rgba(37,52,140,.13);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;background:#fff;border-top:1px solid var(--border);box-shadow:0 -8px 26px rgba(37,52,140,.13);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
  .bottom-nav button{background:none;border:0;padding:7px 2px 6px;font-size:11.5px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;min-height:60px}
  .bottom-nav button.on{color:var(--violet)}
  .bottom-nav .bn-count{position:absolute;top:5px;right:calc(50% - 25px);background:var(--red);color:#fff;border-radius:999px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px}
- .bn-wa{color:#16a34a}
- .bn-wa-ico{width:30px;height:30px;border-radius:50%;background:#22c55e;display:grid;place-items:center;box-shadow:0 6px 14px rgba(34,197,94,.4)}
  .hide-m{display:none}
  .modal-body{padding:17px 15px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .pd-actions .btn{min-width:0}
@@ -805,13 +800,9 @@ section[id],.panel[id],#catSections{scroll-margin-top:168px}
  .why-card,.step,.review{padding:16px}
  .why-card h3,.step h3{font-size:16px}
  /* floating WhatsApp: small, clear of bottom nav */
- .wa-float{width:46px;height:46px;right:11px;bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .wa-float svg{width:24px;height:24px}
  /* slim bottom nav */
  .bottom-nav button{padding:5px 2px 4px;font-size:11.5px;gap:2px;min-height:56px}
  .bottom-nav button svg{width:21px;height:21px}
- .bn-wa-ico{width:26px;height:26px}
- .bn-wa-ico svg{width:16px;height:16px}
 }
 @media(max-width:400px){
  .logo-name{font-size:16.5px}
@@ -1071,9 +1062,9 @@ img{height:auto}
 @media(max-width:680px){.login-btn .header-avatar{width:30px;height:30px}}
 
 /* ===== Separate Admin Panel: full-page login + dashboard only ===== */
-html.admin-boot .announce,html.admin-boot header,html.admin-boot #shopView,html.admin-boot #siteFooter,html.admin-boot .wa-float,html.admin-boot .bottom-nav{display:none!important}
+html.admin-boot .announce,html.admin-boot header,html.admin-boot #shopView,html.admin-boot #siteFooter,html.admin-boot .bottom-nav{display:none!important}
 body.admin-mode{padding-bottom:0!important;background:#f5f7ff}
-body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,body.admin-mode .wa-float,body.admin-mode .bottom-nav,body.admin-mode .menu-drawer,body.admin-mode .drawer,body.admin-mode #overlay,body.admin-mode #menuOverlay{display:none!important}
+body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,body.admin-mode .bottom-nav,body.admin-mode .menu-drawer,body.admin-mode .drawer,body.admin-mode #overlay,body.admin-mode #menuOverlay{display:none!important}
 .admin-login-view{min-height:100dvh;background:radial-gradient(900px 520px at 85% -10%,rgba(192,38,211,.5),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.55),transparent 60%),linear-gradient(145deg,#0b1026,#1e1b4b 55%,#3b1470);padding:28px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));align-items:center;justify-content:center}
 .admin-login-view.active{display:flex}
 .admin-login-card{background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.45);width:min(440px,100%);padding:36px 32px 28px;text-align:center}
@@ -1119,6 +1110,68 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
 #adminView.section-mode .admin-grid>div{display:contents}
 .admin-detail-panel{max-width:920px;margin:0 auto 60px}
 @media(max-width:680px){.admin-head-actions{margin-left:0}.auth-card{padding:22px 18px;margin-top:20px}}
+
+/* ===== Bottom nav 5 buttons + Orders + Profile ===== */
+.bottom-nav .bn-avatar{width:25px;height:25px;border-radius:50%;background:var(--grad);color:#fff;display:none;place-items:center;font-size:12px;font-weight:800;overflow:hidden;flex-shrink:0}
+.bottom-nav .bn-avatar img{width:100%;height:100%;object-fit:cover}
+.bottom-nav button.on{color:var(--violet)}
+.bottom-nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3.5px;border-radius:0 0 99px 99px;background:var(--grad)}
+.bottom-nav button.on svg{stroke-width:2.7}
+.profile-hero{background:linear-gradient(135deg,#3b1470,#7c3aed 55%,#c026d3);color:#fff;border-radius:22px;padding:26px 22px;box-shadow:var(--shadow-lg);text-align:center;margin-bottom:18px;position:relative;overflow:hidden}
+.profile-hero::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%);top:-140px;right:-70px}
+.profile-avatar-wrap{position:relative;width:118px;height:118px;margin:0 auto 13px;z-index:1}
+.profile-avatar-wrap .account-avatar{width:118px;height:118px;font-size:46px;border:4px solid rgba(255,255,255,.85);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.photo-cam-btn{position:absolute;right:0;bottom:2px;width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:#f59e0b;color:#451a03;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.3);z-index:2}
+.profile-hero h3{font-size:26px;font-weight:800;position:relative;z-index:1}
+.profile-hero .p-meta{color:#e9d5ff;font-weight:600;line-height:1.65;margin-top:5px;position:relative;z-index:1;word-break:break-word}
+.profile-hero .p-since{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 14px;font-size:13px;font-weight:800;margin-top:10px;position:relative;z-index:1}
+.photo-remove{background:none;border:0;color:#fde68a;font-weight:800;font-size:13.5px;margin-top:9px;min-height:36px;position:relative;z-index:1;text-decoration:underline}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.profile-stats .stat{text-align:center}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.profile-actions .btn{flex:1;min-width:140px;padding:13px}
+.welcome-card{max-width:560px;margin:8px auto 50px;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:32px 26px;text-align:center}
+.welcome-ico{width:92px;height:92px;margin:0 auto 15px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 16px 34px rgba(124,58,237,.35)}
+.welcome-card h3{font-size:25px;font-weight:800;margin-bottom:8px}
+.welcome-card>p{color:var(--muted);font-weight:600;line-height:1.65;margin-bottom:19px}
+.welcome-perks{text-align:left;max-width:380px;margin:18px auto 4px;display:grid;gap:9px;font-weight:700;color:#3c4a6b;font-size:14.5px}
+.welcome-perks span{display:flex;gap:9px;align-items:flex-start}
+.order-filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.order-filter-chips button{border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px;color:var(--muted);min-height:40px}
+.order-filter-chips button.on{background:var(--grad);color:#fff;border-color:transparent}
+.order-card{display:flex;gap:13px;align-items:center;width:100%;text-align:left;border:1px solid var(--border);border-radius:17px;padding:14px 15px;margin-bottom:12px;background:#fff;box-shadow:var(--shadow);color:var(--ink)}
+.order-card:hover{border-color:var(--violet)}
+.order-card img{width:56px;height:56px;border-radius:13px;object-fit:cover;flex-shrink:0}
+.order-card .o-main{flex:1;min-width:0}
+.order-card b{display:block;font-size:15px;line-height:1.4}
+.order-card small{color:var(--muted);font-weight:700;display:block;line-height:1.55;font-size:13px}
+.order-card .o-side{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.order-card .o-total{font-weight:800;color:var(--violet);font-size:17px}
+.order-card .o-chev{color:#a3aec9;font-size:22px;font-weight:800}
+.status-banner{border-radius:18px;padding:18px 20px;margin-bottom:18px;font-weight:700;line-height:1.6}
+.status-banner b{font-size:19px;display:block}
+.status-banner.pending{background:#fef3c7;color:#92400e;border:1.5px solid #fcd34d}
+.status-banner.approved{background:#dbeafe;color:#1e40af;border:1.5px solid #93c5fd}
+.status-banner.delivered{background:#dcfce7;color:#14532d;border:1.5px solid #86efac}
+.status-banner.rejected{background:#fee2e2;color:#7f1d1d;border:1.5px solid #fca5a5}
+.orders-guest-prompt{background:linear-gradient(135deg,#ede9fe,#fdf2f8);border:1.5px solid #ddd6fe;border-radius:18px;padding:19px;margin-bottom:18px}
+.orders-guest-prompt h3{font-size:19px;margin-bottom:6px}
+.orders-guest-prompt p{color:#4c3a75;font-weight:600;line-height:1.65;margin-bottom:14px}
+.orders-guest-prompt .btn-row{display:flex;gap:9px;flex-wrap:wrap}
+.orders-guest-prompt .btn{flex:1;min-width:150px}
+@media(max-width:768px){.toast{bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(max-width:680px){
+ .profile-hero{padding:22px 16px;border-radius:19px}
+ .profile-avatar-wrap{width:104px;height:104px}
+ .profile-avatar-wrap .account-avatar{width:104px;height:104px;font-size:40px}
+ .profile-stats{gap:9px}
+ .profile-stats .stat{padding:13px 6px}
+ .profile-stats .s-num{font-size:23px}
+ .order-card{gap:10px;padding:12px}
+ .order-card img{width:48px;height:48px}
+ .welcome-card{padding:26px 18px}
+}
+
 </style>
 </head>
 <body>
@@ -1304,39 +1357,108 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
   </div>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px">
    <button class="btn btn-grad" id="successShopBtn">আরো কেনাকাটা করুন</button>
+   <button class="btn btn-outline" id="successOrdersBtn">📦 আমার অর্ডার দেখুন</button>
    <button class="btn btn-green" id="successWaBtn">WhatsApp-এ অর্ডার পাঠান</button>
   </div>
  </div>
 </div></main>
 
-<!-- ============ ACCOUNT VIEW ============ -->
+<!-- ============ PROFILE / ACCOUNT VIEW ============ -->
 <main id="accountView" class="view"><div class="wrap" style="padding-bottom:60px">
- <div class="page-head"><h2>আমার অ্যাকাউন্ট</h2><p>প্রোফাইল, অর্ডারের অবস্থা আর ডেলিভারির তথ্য এক জায়গায়</p></div>
- <div class="checkout-grid">
-  <div>
-   <div class="panel">
-    <div class="account-head">
-     <span class="account-avatar" id="accountAvatar">?</span>
-     <div style="flex:1;min-width:180px"><h3 id="accountName" style="margin-bottom:4px">—</h3><p class="kv" id="accountMeta">—</p></div>
-     <button class="btn btn-outline" id="accountLogoutBtn">লগআউট</button>
-    </div>
+ <div class="page-head"><h2>আমার প্রোফাইল</h2><p>ছবি, তথ্য আর অর্ডারের অবস্থা — সব এক জায়গায়</p></div>
+
+ <div id="profileGuest" style="display:none">
+  <div class="welcome-card">
+   <div class="welcome-ico"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></div>
+   <h3>SM Tech Shop-এ স্বাগতম!</h3>
+   <p>অ্যাকাউন্ট খুললেই নিজের ছবি বসাতে পারবেন, সব অর্ডার Pending নাকি Successful তা এক নজরে দেখতে পারবেন, আর চেকআউটে তথ্য অটো বসে যাবে।</p>
+   <button class="g-btn" id="profileGoogleBtn" type="button"><svg width="21" height="21" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 17.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Gmail</button>
+   <div class="auth-notice" id="profileGoogleNotice"></div>
+   <div class="auth-divider">অথবা</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-grad" id="profileLoginBtn" style="flex:1;min-width:140px;padding:13px">লগইন করুন</button>
+    <button class="btn btn-outline" id="profileRegisterBtn" style="flex:1;min-width:140px;padding:13px">নতুন অ্যাকাউন্ট খুলুন</button>
    </div>
-   <div class="panel">
-    <h3>আমার অর্ডারসমূহ</h3>
-    <div id="myOrdersList"></div>
-    <button class="btn btn-grad" id="accountShopBtn" style="width:100%;padding:13px;margin-top:8px">কেনাকাটা চালিয়ে যান</button>
-   </div>
-  </div>
-  <div>
-   <div class="panel">
-    <h3>প্রোফাইল এডিট</h3>
-    <div class="field"><label for="profileName">আপনার নাম</label><input id="profileName" autocomplete="name"></div>
-    <div class="field"><label for="profilePhone">WhatsApp নম্বর</label><input id="profilePhone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
-    <div class="field"><label for="profileEmail">Gmail / ইমেইল</label><input id="profileEmail" type="email" disabled><div class="hint">লগইন ইমেইল বদলানো যাবে না</div></div>
-    <button class="btn btn-grad" id="profileSaveBtn" style="width:100%;padding:13px">প্রোফাইল সেভ করুন</button>
+   <div class="welcome-perks">
+    <span>📦 প্রতিটা অর্ডারের অবস্থা লাইভ দেখুন</span>
+    <span>📷 নিজের প্রোফাইল ছবি যোগ করুন</span>
+    <span>⚡ চেকআউটে নাম-নম্বর অটো বসবে</span>
    </div>
   </div>
  </div>
+
+ <div id="profileMember" style="display:none">
+  <div class="profile-hero">
+   <div class="profile-avatar-wrap">
+    <span class="account-avatar" id="accountAvatar">?</span>
+    <button class="photo-cam-btn" id="profilePhotoBtn" type="button" aria-label="প্রোফাইল ছবি বদলান"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+    <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+   </div>
+   <h3 id="accountName">—</h3>
+   <p class="p-meta" id="accountMeta">—</p>
+   <span class="p-since" id="accountSince"></span><br>
+   <button class="photo-remove" id="profilePhotoRemove" type="button" style="display:none">ছবি সরিয়ে ফেলুন</button>
+  </div>
+  <div class="profile-stats">
+   <div class="stat"><div class="s-num" id="statTotalOrders">0</div><div class="s-label">মোট অর্ডার</div></div>
+   <div class="stat"><div class="s-num" id="statCompletedOrders" style="color:#16a34a">0</div><div class="s-label">Completed ✓</div></div>
+   <div class="stat"><div class="s-num" id="statPendingOrders" style="color:#d97706">0</div><div class="s-label">চলমান (Pending)</div></div>
+  </div>
+  <div class="profile-actions">
+   <button class="btn btn-grad" id="profileOrdersBtn">📦 আমার অর্ডার</button>
+   <button class="btn btn-outline" id="profileEditBtn">✏️ প্রোফাইল এডিট</button>
+   <button class="btn btn-outline" id="accountLogoutBtn" style="color:var(--red)">লগআউট</button>
+  </div>
+  <div class="checkout-grid">
+   <div>
+    <div class="panel">
+     <h3>সাম্প্রতিক অর্ডার</h3>
+     <div id="myOrdersList"></div>
+     <button class="btn btn-grad" id="viewAllOrdersBtn" style="width:100%;padding:13px;margin-top:6px">সব অর্ডার দেখুন</button>
+     <button class="btn" id="accountShopBtn" style="width:100%;margin-top:6px;color:var(--violet)">কেনাকাটা চালিয়ে যান →</button>
+    </div>
+   </div>
+   <div>
+    <div class="panel" id="profileEditPanel">
+     <h3>প্রোফাইল এডিট</h3>
+     <button class="photo-drop" id="profilePhotoBtn2" type="button">📷 প্রোফাইল ছবি যোগ / বদল করুন<small>ক্লিক করে ছবি বাছুন — সাথে সাথে প্রিভিউ দেখা যাবে</small></button>
+     <div class="field"><label for="profileName">আপনার নাম</label><input id="profileName" autocomplete="name" aria-label="আপনার নাম"></div>
+     <div class="field"><label for="profilePhone">WhatsApp নম্বর</label><input id="profilePhone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" aria-label="WhatsApp নম্বর"></div>
+     <div class="field"><label for="profileEmail">Gmail / ইমেইল</label><input id="profileEmail" type="email" disabled aria-label="Gmail / ইমেইল"><div class="hint">লগইন ইমেইল বদলানো যাবে না</div></div>
+     <button class="btn btn-grad" id="profileSaveBtn" style="width:100%;padding:13px">প্রোফাইল সেভ করুন</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></main>
+
+<!-- ============ MY ORDERS VIEW ============ -->
+<main id="ordersView" class="view"><div class="wrap" style="padding-bottom:60px;max-width:860px">
+ <div class="screen-head">
+  <button class="back-btn" id="ordersBack">← ফিরে যান</button>
+  <div><h2>আমার অর্ডার</h2><p style="width:auto">কোনটা Pending, কোনটা Successful — সব এখানে</p></div>
+ </div>
+ <div class="orders-guest-prompt" id="ordersGuestPrompt" style="display:none">
+  <h3>লগইন করলে অর্ডারগুলো আপনার অ্যাকাউন্টে থাকবে</h3>
+  <p>Gmail দিয়ে লগইন / অ্যাকাউন্ট খুলুন — তাহলে যেকোনো সময় অর্ডারের অবস্থা দেখতে পাবেন। এই ডিভাইস থেকে করা অর্ডারগুলো নিচে এমনিতেই দেখানো হচ্ছে।</p>
+  <div class="btn-row">
+   <button class="g-btn" id="ordersGoogleBtn" type="button" style="flex:1;min-width:200px"><svg width="21" height="21" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 17.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Gmail</button>
+   <button class="btn btn-grad" id="ordersLoginBtn">লগইন</button>
+   <button class="btn btn-outline" id="ordersRegisterBtn">নতুন অ্যাকাউন্ট</button>
+  </div>
+  <div class="auth-notice" id="ordersGoogleNotice"></div>
+ </div>
+ <div class="order-filter-chips" id="orderFilterChips"></div>
+ <div id="ordersList"></div>
+</div></main>
+
+<!-- ============ MY ORDER DETAIL VIEW ============ -->
+<main id="orderDetailView" class="view"><div class="wrap" style="padding-bottom:60px;max-width:760px">
+ <div class="screen-head">
+  <button class="back-btn" id="orderDetailBack">← আমার অর্ডার</button>
+  <div><h2>অর্ডারের বিস্তারিত</h2></div>
+ </div>
+ <div id="orderDetailCustomer"></div>
 </div></main>
 
 <!-- ============ ADMIN LOGIN VIEW (separate full page) ============ -->
@@ -1692,6 +1814,7 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
    <button data-info="about">About Us</button>
    <button data-info="privacy">Privacy Policy</button>
    <button data-info="refund">Refund Policy</button>
+   <button id="menuOrders">📦 আমার অর্ডার</button>
    <button id="menuLogin">লগইন / আমার অ্যাকাউন্ট</button>
   </div>
   <p class="menu-support">সাপোর্ট: <b id="menuPhone">01700-000000</b><br>সকাল ৯টা – রাত ১২টা</p>
@@ -1718,15 +1841,12 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
  </div>
 </div>
 
-<button class="wa-float" id="waFloat" aria-label="WhatsApp-এ মেসেজ করুন">
- <svg width="29" height="29" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-</button>
-
 <nav class="bottom-nav" aria-label="মোবাইল নেভিগেশন">
- <button id="bnMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
- <button id="bnHome" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
- <button id="bnWa" class="bn-wa"><span class="bn-wa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>WhatsApp</button>
- <button id="bnCart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1.3" fill="currentColor"/><circle cx="18" cy="21" r="1.3" fill="currentColor"/></svg>Cart<span class="bn-count" id="bnCount" style="display:none">0</span></button>
+ <button id="bnMenu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+ <button id="bnHome" aria-label="Home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+ <button id="bnOrders" aria-label="Orders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Orders<span class="bn-count" id="bnOrdersCount" style="display:none">0</span></button>
+ <button id="bnCart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1.3" fill="currentColor"/><circle cx="18" cy="21" r="1.3" fill="currentColor"/></svg>Cart<span class="bn-count" id="bnCount" style="display:none">0</span></button>
+ <button id="bnProfile" aria-label="Profile"><svg id="bnProfileIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><span class="bn-avatar" id="bnProfileAvatar"></span>Profile</button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -1903,7 +2023,7 @@ function stars(r,rev){var full=Math.round(r);var s="";for(var i=0;i<5;i++)s+=i<f
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
 function showView(name){
- ["shopView","categoryView","productView","cartView","checkoutView","successView","infoView","authView","adminLoginView","adminView","accountView"].forEach(function(v){$(v).classList.toggle("active",v===name);});
+ ["shopView","categoryView","productView","cartView","checkoutView","successView","infoView","authView","adminLoginView","adminView","accountView","ordersView","orderDetailView"].forEach(function(v){$(v).classList.toggle("active",v===name);});
  var adminMode=(name==="adminView"||name==="adminLoginView");
  document.body.classList.toggle("admin-mode",adminMode);
  document.documentElement.classList.remove("admin-boot");
@@ -1911,6 +2031,7 @@ function showView(name){
  if(adminMode)document.title="Admin Panel — SM Tech Shop";
  else if(typeof settings!=="undefined"&&settings.shopName)document.title=settings.shopName+" — Premium Subscriptions & Courses in Bangladesh";
  window.scrollTo(0,0);
+ if(typeof syncBnToView==="function")syncBnToView();
 }
 
 /* ---------- product cards ---------- */
@@ -2457,6 +2578,7 @@ function placeOrder(){
  $("successOrderNo").textContent="অর্ডার নং: "+order.no+" • "+money(order.total)+(crypto?" ("+order.usdt+" USDT)":"")+" • "+payMethod;
  $("tlOrderDetail").textContent=order.items.map(function(it){var pr=byId(it.pid);return (pr?pr.short:it.pid)+" ("+it.plan+")";}).join(", ");
  renderAll();renderAdmin();
+ if(typeof updateOrdersBadge==="function")updateOrdersBadge();
  showView("successView");
 }
 
@@ -2482,7 +2604,7 @@ function openInfo(key){
 <script>
 "use strict";
 /* ---------- admin ---------- */
-var STATUS_BN={pending:"Pending Verification",approved:"To Deliver",delivered:"Completed",rejected:"Rejected"};
+var STATUS_BN={pending:"Pending Verification",approved:"To Deliver",delivered:"Completed / Successful",rejected:"Rejected"};
 function orderItemsText(o){
  return o.items.map(function(it){var p=byId(it.pid);return (p?p.short:it.pid)+" ("+it.plan+") ×"+it.qty;}).join(", ");
 }
@@ -2604,7 +2726,8 @@ function goShopHome(){
 function routeFromHash(){
  var h=(location.hash||"").toLowerCase();
  if(h==="#admin"){openAdmin();}
- else if(h==="#account"){if(user){renderAccount();showView("accountView");}else{showView("shopView");openAuth("login");}}
+ else if(h==="#account"||h==="#profile"){renderAccount();showView("accountView");}
+ else if(h==="#orders"){renderOrders();showView("ordersView");}
  else if(h==="#home"||h===""||h==="#"){
   showView("shopView");
  }
@@ -2768,6 +2891,8 @@ function setOrderStatus(no,status,msg){
   if(o.no===no){o.status=status;if(status==="delivered")o.expiry=Date.now()+30*86400000;}
  });
  saveStore();renderAdmin();
+ if(typeof updateOrdersBadge==="function")updateOrdersBadge();
+ if($("ordersView").classList.contains("active"))renderOrders();
  if(adminScreen==="adminOrderDetail"&&currentOrderDetail===no)openOrderDetail(no,true);
  toast(msg);
 }
@@ -2928,7 +3053,7 @@ function findAccount(email){
  for(var i=0;i<list.length;i++)if(list[i].email===email)return list[i];
  return null;
 }
-function publicUser(a){return a?{name:a.name,email:a.email,phone:a.phone||"",picture:a.picture||"",provider:a.provider||"email"}:null;}
+function publicUser(a){return a?{name:a.name,email:a.email,phone:a.phone||"",picture:a.picture||"",provider:a.provider||"email",createdAt:a.createdAt||0,customPicture:!!a.customPicture}:null;}
 function makeSalt(){
  var arr=new Uint8Array(12);
  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);
@@ -2976,6 +3101,12 @@ function updateAccountUI(){
   label.textContent="লগইন / অ্যাকাউন্ট";
   if(menu)menu.textContent="লগইন / আমার অ্যাকাউন্ট";
  }
+ var bna=$("bnProfileAvatar"),bni=$("bnProfileIcon");
+ if(bna){
+  if(user){bna.innerHTML=avatarHTML(user);bna.style.display="grid";if(bni)bni.style.display="none";}
+  else{bna.innerHTML="";bna.style.display="none";if(bni)bni.style.display="";}
+ }
+ if(typeof updateOrdersBadge==="function")updateOrdersBadge();
 }
 function authError(msg){
  var el=$("authError");
@@ -3003,14 +3134,17 @@ function openAuth(tab){
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function validPhone(v){return /^01[3-9]\d{8}$/.test(String(v||"").replace(/[^0-9]/g,""));}
 function cleanPhone(v){return String(v||"").replace(/[^0-9]/g,"");}
+var afterLoginView=null;
 function finishLogin(acct,msg){
  user=publicUser(acct);
  setSession(acct.email);
  updateAccountUI();
  prefillCheckout(true);
  renderAccount();
- showView("accountView");
- if(location.hash!=="#account")location.hash="account";
+ renderOrders();
+ var dest=afterLoginView;afterLoginView=null;
+ if(dest==="ordersView"){showView("ordersView");if(location.hash!=="#orders")location.hash="orders";}
+ else{showView("accountView");if(location.hash!=="#account")location.hash="account";}
  toast(msg||("লগইন হয়েছে — "+acct.name));
 }
 function emailRegister(){
@@ -3046,8 +3180,9 @@ function emailLogin(){
 function logoutAccount(){
  user=null;setSession(null);updateAccountUI();
  $("coName").value="";$("coPhone").value="";$("coEmail").value="";
- if(location.hash==="#account")location.hash="home";
- showView("shopView");
+ renderAccount();renderOrders();
+ showView("accountView");
+ if(location.hash!=="#account")location.hash="account";
  toast("লগআউট হয়েছে");
 }
 function prefillCheckout(force){
@@ -3062,24 +3197,138 @@ function myOrders(){
   return (o.accountEmail&&o.accountEmail.toLowerCase()===user.email)||(o.email&&o.email.toLowerCase()===user.email);
  });
 }
+/* Orders placed on this device live in this browser's store. Logged-out
+   customers still see them; after login, guest device orders stay visible too. */
+function visibleOrders(){
+ var list;
+ if(!user){list=orders.slice();}
+ else{
+  list=myOrders();
+  var seen={};list.forEach(function(o){seen[o.no]=1;});
+  orders.forEach(function(o){if(!o.accountEmail&&!seen[o.no])list.push(o);});
+ }
+ return list.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+}
+var STATUS_META={
+ pending:{icon:"⏳",bn:"পেমেন্ট যাচাই চলছে — একটু অপেক্ষা করুন"},
+ approved:{icon:"📦",bn:"পেমেন্ট অনুমোদিত — ডেলিভারি দেওয়া হচ্ছে"},
+ delivered:{icon:"✓",bn:"সফলভাবে ডেলিভারি হয়েছে — ধন্যবাদ!"},
+ rejected:{icon:"✕",bn:"অর্ডারটি বাতিল হয়েছে"}
+};
+function fmtOrderDate(o){
+ if(o.ts)return new Date(o.ts).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" • "+new Date(o.ts).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"});
+ return o.time||"";
+}
+function statusChip(o){
+ var m=STATUS_META[o.status]||STATUS_META.pending;
+ return '<span class="status '+esc(o.status)+'">'+m.icon+" "+esc(STATUS_BN[o.status]||o.status)+"</span>";
+}
+function orderCardHTML(o){
+ var first=o.items&&o.items[0]?byId(o.items[0].pid):null;
+ var m=STATUS_META[o.status]||STATUS_META.pending;
+ return '<button class="order-card" data-my-order="'+esc(o.no)+'">'
+  +(first?'<img src="'+esc(first.img)+'" alt="">':"")
+  +'<span class="o-main"><b>'+esc(o.no)+" — "+esc(orderItemsText(o))+"</b>"
+  +"<small>"+esc(fmtOrderDate(o))+" • পেমেন্ট: "+esc(o.pay||"")+"</small>"
+  +"<small>"+m.icon+" "+esc(m.bn)+"</small></span>"
+  +'<span class="o-side">'+statusChip(o)+'<span class="o-total">'+money(o.total)+'</span><span class="o-chev">›</span></span></button>';
+}
+function updateOrdersBadge(){
+ var el=$("bnOrdersCount");if(!el)return;
+ var n=visibleOrders().filter(function(o){return o.status==="pending"||o.status==="approved";}).length;
+ el.textContent=n;el.style.display=n?"grid":"none";
+}
+var myOrderFilter="all";
+var ordersReturnView="shopView";
+function openOrders(){
+ var active=document.querySelector(".view.active");
+ if(active&&["ordersView","orderDetailView","successView","authView"].indexOf(active.id)===-1)ordersReturnView=active.id;
+ renderOrders();
+ showView("ordersView");
+ if(location.hash!=="#orders"&&location.hash!=="#admin")location.hash="orders";
+}
+function openProfile(){
+ renderAccount();
+ showView("accountView");
+ if(location.hash!=="#account"&&location.hash!=="#admin")location.hash="account";
+}
+function renderOrders(){
+ var prompt=$("ordersGuestPrompt");if(prompt)prompt.style.display=user?"none":"";
+ var list=visibleOrders();
+ var filters=[["all","সব অর্ডার"],["pending","⏳ Pending"],["approved","📦 To Deliver"],["delivered","✓ Completed"],["rejected","✕ Rejected"]];
+ $("orderFilterChips").innerHTML=filters.map(function(f){
+  var c=f[0]==="all"?list.length:list.filter(function(o){return o.status===f[0];}).length;
+  return '<button data-myfilter="'+f[0]+'" class="'+(myOrderFilter===f[0]?"on":"")+'">'+f[1]+" ("+c+")</button>";
+ }).join("");
+ var shown=myOrderFilter==="all"?list:list.filter(function(o){return o.status===myOrderFilter;});
+ $("ordersList").innerHTML=shown.length?shown.map(orderCardHTML).join("")
+  :'<div class="empty-cart"><div class="empty-ico"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.8"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div><h4>'+(list.length?"এই অবস্থায় কোনো অর্ডার নেই":"এখনো কোনো অর্ডার নেই")+'</h4><p>অর্ডার করলেই এখানে Pending / Successful অবস্থা দেখতে পাবেন</p><br><button class="btn btn-grad" data-go-shop="1">শপ দেখুন</button></div>';
+ updateOrdersBadge();
+}
+function openMyOrderDetail(no){
+ var o=null;orders.forEach(function(x){if(x.no===no)o=x;});
+ if(!o){toast("অর্ডারটি পাওয়া যায়নি");return;}
+ var m=STATUS_META[o.status]||STATUS_META.pending;
+ var step=function(state,num,title,sub){
+  return '<div class="tl-item '+state+'"><span class="tl-dot">'+(state==="done"?"✓":num)+'</span><div><b>'+title+"</b><span>"+sub+"</span></div></div>";
+ };
+ var tl;
+ if(o.status==="rejected"){
+  tl=step("done",1,"অর্ডার পেয়েছি",fmtOrderDate(o))
+    +'<div class="tl-item"><span class="tl-dot" style="background:#fee2e2;border-color:#fca5a5;color:#b91c1c">✕</span><div><b>অর্ডার বাতিল হয়েছে</b><span>'+esc(o.rejectReason||"কারণ জানতে সাপোর্টে যোগাযোগ করুন")+"</span></div></div>";
+ }else{
+  tl=step("done",1,"অর্ডার পেয়েছি",fmtOrderDate(o))
+   +step(o.status==="pending"?"now":"done",2,o.status==="pending"?"পেমেন্ট যাচাই চলছে":"পেমেন্ট অনুমোদিত ✓",o.status==="pending"?"Transaction ID মিলিয়ে দেখছি — সাধারণত ৫–৩০ মিনিট":"পেমেন্ট যাচাই সম্পন্ন")
+   +step(o.status==="delivered"?"done":(o.status==="approved"?"now":""),3,o.status==="delivered"?"ডেলিভারি সম্পন্ন — Successful ✓":"ডেলিভারি",o.status==="delivered"?"অ্যাক্সেস আপনার Gmail / WhatsApp-এ পাঠানো হয়েছে":"অনুমোদনের পর Gmail-এ অ্যাক্সেস + WhatsApp-এ জানিয়ে দেওয়া হবে");
+ }
+ var items=o.items.map(function(it){
+  var pr=byId(it.pid);
+  return '<div class="summary-item">'+(pr?'<img src="'+esc(pr.img)+'" alt="">':"")
+   +"<div>"+esc(pr?pr.short:it.pid)+"<small>"+esc(it.plan)+" × "+it.qty+"</small></div>"
+   +'<span class="s-price">'+money(it.price*it.qty)+"</span></div>";
+ }).join("");
+ $("orderDetailCustomer").innerHTML=
+  '<div class="status-banner '+esc(o.status)+'"><b>'+m.icon+" "+esc(STATUS_BN[o.status]||o.status)+"</b>"+esc(m.bn)
+  +(o.status==="rejected"&&o.rejectReason?"<br>কারণ: "+esc(o.rejectReason):"")+"</div>"
+  +'<div class="panel"><h3>'+esc(o.no)+'</h3><div class="timeline" style="margin:6px 0 0;max-width:none">'+tl+"</div></div>"
+  +'<div class="panel"><h3>অর্ডারের আইটেম</h3>'+items
+  +'<div class="total-row grand"><span>মোট</span><span>'+money(o.total)+(o.usdt?" ("+esc(o.usdt)+" USDT)":"")+"</span></div></div>"
+  +'<div class="panel"><h3>পেমেন্ট ও ডেলিভারির তথ্য</h3><p class="kv">'
+  +"<b>তারিখ:</b> "+esc(fmtOrderDate(o))+"<br>"
+  +"<b>পেমেন্ট মেথড:</b> "+esc(o.pay||"")+"<br>"
+  +"<b>পেমেন্ট তথ্য:</b> "+esc(orderPayText(o))+"<br>"
+  +"<b>নাম:</b> "+esc(o.name)+"<br><b>WhatsApp:</b> "+esc(o.phone)+"<br><b>Gmail:</b> "+esc(o.email)
+  +(o.expiry&&o.status==="delivered"?"<br><b>মেয়াদ শেষ:</b> "+esc(new Date(o.expiry).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})):"")
+  +'</p><button class="btn btn-grad" data-go-shop="1" style="width:100%;padding:13px;margin-top:15px">আরো কেনাকাটা করুন</button></div>';
+ showView("orderDetailView");
+}
 function renderAccount(){
- if(!user)return;
+ var guest=$("profileGuest"),member=$("profileMember");
+ if(!user){
+  if(guest)guest.style.display="";
+  if(member)member.style.display="none";
+  return;
+ }
+ if(guest)guest.style.display="none";
+ if(member)member.style.display="";
  $("accountAvatar").innerHTML=avatarHTML(user);
  $("accountName").textContent=user.name||user.email;
- $("accountMeta").innerHTML=esc(user.email)+(user.phone?'<br>WhatsApp: '+esc(user.phone):"")+'<br>লগইন: '+(user.provider==="google"?"Gmail (Google)":"ইমেইল ও পাসওয়ার্ড");
+ $("accountMeta").innerHTML=esc(user.email)
+  +"<br>"+(user.phone?"WhatsApp: "+esc(user.phone):"WhatsApp নম্বর যোগ করুন — প্রোফাইল এডিটে")
+  +"<br>লগইন: "+(user.provider==="google"?"Gmail (Google)":"ইমেইল ও পাসওয়ার্ড");
+ $("accountSince").textContent=user.createdAt
+  ?"মেম্বার: "+new Date(user.createdAt).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})
+  :"SM Tech Shop মেম্বার";
+ $("profilePhotoRemove").style.display=user.customPicture?"":"none";
  $("profileName").value=user.name||"";
  $("profilePhone").value=user.phone||"";
  $("profileEmail").value=user.email||"";
- var list=myOrders();
- $("myOrdersList").innerHTML=list.length?list.map(function(o){
-  var first=o.items&&o.items[0]?byId(o.items[0].pid):null;
-  var date=o.ts?new Date(o.ts).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):(o.time||"");
-  return '<div class="my-order">'+(first?'<img src="'+esc(first.img)+'" alt="">':"")
-   +'<div class="o-main"><b>'+esc(o.no)+' — '+esc(orderItemsText(o))+'</b>'
-   +'<small>'+esc(date)+' • পেমেন্ট: '+esc(o.pay||"")+'</small></div>'
-   +'<b style="color:var(--violet)">'+money(o.total)+'</b>'
-   +'<span class="status '+esc(o.status)+'">'+esc(STATUS_BN[o.status]||o.status)+'</span></div>';
- }).join(""):'<p style="font-weight:700;color:var(--muted);line-height:1.65">এখনো কোনো অর্ডার নেই। অর্ডার করলে এখানে অর্ডারের অবস্থা (Pending / ডেলিভারি) দেখতে পাবেন।</p>';
+ var list=visibleOrders();
+ $("statTotalOrders").textContent=list.length;
+ $("statCompletedOrders").textContent=list.filter(function(o){return o.status==="delivered";}).length;
+ $("statPendingOrders").textContent=list.filter(function(o){return o.status==="pending"||o.status==="approved";}).length;
+ $("myOrdersList").innerHTML=list.length?list.slice(0,3).map(orderCardHTML).join("")
+  :'<p style="font-weight:700;color:var(--muted);line-height:1.65;margin-bottom:12px">এখনো কোনো অর্ডার নেই। অর্ডার করলে এখানে Pending / Successful অবস্থা দেখতে পাবেন।</p>';
 }
 function saveProfile(){
  if(!user)return;
@@ -3090,14 +3339,16 @@ function saveProfile(){
  list.forEach(function(a){if(a.email===user.email){a.name=name;a.phone=phone;}});
  saveAccounts(list);
  user.name=name;user.phone=phone;
- updateAccountUI();prefillCheckout(true);renderAccount();
+ updateAccountUI();prefillCheckout(true);renderAccount();renderOrders();
  toast("প্রোফাইল সেভ হয়েছে ✓");
 }
 function getGoogleClientId(){
  return String(settings.googleClientId||GOOGLE_CLIENT_ID||"").trim();
 }
+var gmailNoticeId="googleNotice";
 function googleNotice(msg){
- var el=$("googleNotice");
+ var el=$(gmailNoticeId)||$("googleNotice");
+ if(!el)return;
  el.innerHTML=msg;
  el.classList.add("show");
 }
@@ -3125,7 +3376,7 @@ function upsertGoogleAccount(profile){
   list.push(acct);
  }else{
   acct.name=profile.name||acct.name;
-  acct.picture=profile.picture||acct.picture||"";
+  if(!acct.customPicture)acct.picture=profile.picture||acct.picture||"";
   if(!acct.passHash)acct.provider="google";
  }
  saveAccounts(list);
@@ -3172,15 +3423,17 @@ function googleTokenFallback(clientId,btn){
  });
  client.requestAccessToken({prompt:"select_account"});
 }
-function continueWithGmail(){
+function continueWithGmail(btnId,noticeId){
+ gmailNoticeId=noticeId||"googleNotice";
  var clientId=getGoogleClientId();
  if(!clientId){
+  if(gmailNoticeId!=="googleNotice"){openAuth("register");gmailNoticeId="googleNotice";}
   googleNotice("<b>Gmail লগইন সেটআপ সংযোগ করা হচ্ছে।</b><br>Google থেকে Gmail সিলেক্ট করার অপশনটি চালু করতে দোকানের Google Client ID বসানো বাকি আছে — সেটি বসালেই এই বাটনে ক্লিক করলে Google-এর আসল অ্যাকাউন্ট সিলেকশন খুলবে।<br>ততক্ষণ নিচে <b>নতুন অ্যাকাউন্ট</b> ট্যাব থেকে আপনার Gmail ও পাসওয়ার্ড দিয়ে এখনই অ্যাকাউন্ট খুলতে পারবেন — অর্ডার ও ডেলিভারি সব একইভাবে কাজ করবে।");
   setAuthTab("register");
   $("googleNotice").classList.add("show");
   return;
  }
- var btn=$("googleLoginBtn");
+ var btn=$(btnId||"googleLoginBtn");
  btn.disabled=true;btn.style.opacity=".65";
  googleNotice("Google-এর Gmail সিলেকশন খোলা হচ্ছে… আপনার Gmail অ্যাকাউন্টটি সিলেক্ট করুন।");
  loadGoogleIdentity().then(function(){
@@ -3246,6 +3499,9 @@ document.addEventListener("click",function(ev){
  function closest(sel){return t.closest?t.closest(sel):null;}
  var heart=closest("[data-heart]");
  if(heart){ev.stopPropagation();var hid=heart.getAttribute("data-heart");wishlist[hid]=!wishlist[hid];renderAll();if($("categoryView").classList.contains("active"))renderCategoryPage(currentCat);toast(wishlist[hid]?"পছন্দের তালিকায় যোগ হয়েছে ❤":"পছন্দের তালিকা থেকে সরানো হয়েছে");return;}
+ var myOrd=closest("[data-my-order]");if(myOrd){openMyOrderDetail(myOrd.getAttribute("data-my-order"));return;}
+ var myFlt=closest("[data-myfilter]");if(myFlt){myOrderFilter=myFlt.getAttribute("data-myfilter");renderOrders();return;}
+ var goShop=closest("[data-go-shop]");if(goShop){setCategory("all");showView("shopView");return;}
  var add=closest("[data-add]");
  if(add){var ap=byId(add.getAttribute("data-add"));if(ap)addToCart(ap.id,basePlan(ap).label,1,false);return;}
  var buy=closest("[data-buy]");
@@ -3362,7 +3618,7 @@ $("cartBtn").onclick=openCart;
 $("closeCart").onclick=closeCart;
 $("catBack").onclick=function(){setCategory("all");showView("shopView");};
 $("infoBack").onclick=function(){showView(infoReturnView||"shopView");};
-$("authBack").onclick=function(){showView(authReturnView||"shopView");};
+$("authBack").onclick=function(){afterLoginView=null;showView(authReturnView||"shopView");};
 $("loadMoreBtn").onclick=function(){gridLimit+=8;renderGrid();};
 $("searchInput").addEventListener("input",function(){renderSuggest(this.value);});
 $("searchInput").addEventListener("focus",function(){renderSuggest(this.value);});
@@ -3423,12 +3679,55 @@ $("successWaBtn").onclick=function(){
  if(lastOrder)waOrder("আমার অর্ডার "+lastOrder.no+" — "+orderItemsText(lastOrder)+" — মোট "+money(lastOrder.total)+" — পেমেন্ট: "+orderPayText(lastOrder)+"। অনুগ্রহ করে যাচাই করে ডেলিভারি দিন।");
  else waOrder("আমার অর্ডারের খবর জানতে চাই");
 };
-$("waFloat").onclick=function(){waOrder("প্রোডাক্ট সম্পর্কে জানতে চাই");};
-$("loginBtn").onclick=function(){
- if(user){renderAccount();showView("accountView");if(location.hash!=="#account")location.hash="account";return;}
- openAuth("login");
+/* profile + orders buttons */
+$("successOrdersBtn").onclick=function(){openOrders();};
+$("ordersBack").onclick=function(){showView(ordersReturnView||"shopView");};
+$("orderDetailBack").onclick=function(){renderOrders();showView("ordersView");};
+$("profileOrdersBtn").onclick=function(){openOrders();};
+$("viewAllOrdersBtn").onclick=function(){openOrders();};
+$("profileEditBtn").onclick=function(){
+ var panel=$("profileEditPanel");
+ if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+ setTimeout(function(){$("profileName").focus();},350);
 };
-$("googleLoginBtn").onclick=continueWithGmail;
+$("profileGoogleBtn").onclick=function(){afterLoginView=null;continueWithGmail("profileGoogleBtn","profileGoogleNotice");};
+$("profileLoginBtn").onclick=function(){afterLoginView=null;openAuth("login");};
+$("profileRegisterBtn").onclick=function(){afterLoginView=null;openAuth("register");};
+$("ordersGoogleBtn").onclick=function(){afterLoginView="ordersView";continueWithGmail("ordersGoogleBtn","ordersGoogleNotice");};
+$("ordersLoginBtn").onclick=function(){afterLoginView="ordersView";openAuth("login");};
+$("ordersRegisterBtn").onclick=function(){afterLoginView="ordersView";openAuth("register");};
+/* profile photo upload / change / remove (saved in this browser) */
+function pickProfilePhoto(){if(!user){openAuth("login");return;}$("profilePhotoInput").click();}
+$("profilePhotoBtn").onclick=pickProfilePhoto;
+$("profilePhotoBtn2").onclick=pickProfilePhoto;
+$("profilePhotoInput").addEventListener("change",function(){
+ var file=this.files&&this.files[0];this.value="";
+ if(!file||!user)return;
+ if(file.type&&file.type.indexOf("image/")!==0){toast("ছবির ফাইল বাছুন (JPG/PNG)");return;}
+ readImageFile(file,420,function(data){
+  var list=loadAccounts();
+  list.forEach(function(a){if(a.email===user.email){a.picture=data;a.customPicture=true;}});
+  saveAccounts(list);
+  user.picture=data;user.customPicture=true;
+  updateAccountUI();renderAccount();
+  toast("প্রোফাইল ছবি আপডেট হয়েছে 📷");
+ });
+});
+$("profilePhotoRemove").onclick=function(){
+ if(!user)return;
+ var list=loadAccounts();
+ list.forEach(function(a){if(a.email===user.email){a.picture="";a.customPicture=false;}});
+ saveAccounts(list);
+ user.picture="";user.customPicture=false;
+ updateAccountUI();renderAccount();
+ toast("প্রোফাইল ছবি সরানো হয়েছে");
+};
+
+$("loginBtn").onclick=function(){
+ if(user){openProfile();return;}
+ afterLoginView=null;openAuth("login");
+};
+$("googleLoginBtn").onclick=function(){continueWithGmail();};
 $("authTabLogin").onclick=function(){setAuthTab("login");};
 $("authTabRegister").onclick=function(){setAuthTab("register");};
 $("loginForm").addEventListener("submit",function(e){e.preventDefault();emailLogin();});
@@ -3485,12 +3784,13 @@ $("prodSearch").addEventListener("input",renderAdmin);
 $("footerCart").onclick=function(e){e.preventDefault();openCart();};
 $("announcePhone").onclick=function(e){e.preventDefault();waOrder("সাপোর্ট দরকার");};
 function openMenu(){$("menuOverlay").classList.add("open");$("menuDrawer").classList.add("open");}
-function closeMenu(){$("menuOverlay").classList.remove("open");$("menuDrawer").classList.remove("open");}
+function closeMenu(){$("menuOverlay").classList.remove("open");$("menuDrawer").classList.remove("open");if(typeof syncBnToView==="function")syncBnToView();}
 $("hamburgerBtn").onclick=openMenu;
 $("closeMenu").onclick=closeMenu;
 $("menuOverlay").onclick=closeMenu;
 $("menuCourse").onclick=function(){closeMenu();openProduct("course");};
-$("menuLogin").onclick=function(){closeMenu();$("loginBtn").click();};
+$("menuOrders").onclick=function(){closeMenu();openOrders();};
+$("menuLogin").onclick=function(){closeMenu();openProfile();};
 $("footerWa").onclick=function(e){e.preventDefault();waOrder("সাপোর্ট দরকার");};
 Array.prototype.forEach.call(document.querySelectorAll("[data-social]"),function(b){
  b.onclick=function(){
@@ -3636,11 +3936,18 @@ $("addBannerBtn").onclick=function(){
  refreshBanners("✅ নতুন ব্যানার যোগ হয়েছে — হোমপেজ স্লাইডারে দেখুন");
 };
 /* bottom nav */
-function bnActive(id){["bnMenu","bnHome","bnWa","bnCart"].forEach(function(x){$(x).classList.toggle("on",x===id);});}
+function bnActive(id){["bnMenu","bnHome","bnOrders","bnCart","bnProfile"].forEach(function(x){var el=$(x);if(el)el.classList.toggle("on",x===id);});}
+function syncBnToView(){
+ var active=document.querySelector(".view.active");
+ var id=active?active.id:"shopView";
+ var map={shopView:"bnHome",categoryView:"bnHome",productView:"bnHome",ordersView:"bnOrders",orderDetailView:"bnOrders",successView:"bnOrders",cartView:"bnCart",checkoutView:"bnCart",accountView:"bnProfile",authView:"bnProfile"};
+ bnActive(map[id]||"bnHome");
+}
 $("bnMenu").onclick=function(){bnActive("bnMenu");openMenu();};
 $("bnHome").onclick=function(){bnActive("bnHome");setCategory("all");if(location.hash==="#admin"){goShopHome();}else showView("shopView");};
-$("bnWa").onclick=function(){bnActive("bnWa");waOrder("প্রোডাক্ট সম্পর্কে জানতে চাই");};
+$("bnOrders").onclick=function(){bnActive("bnOrders");openOrders();};
 $("bnCart").onclick=function(){bnActive("bnCart");openCart();};
+$("bnProfile").onclick=function(){bnActive("bnProfile");openProfile();};
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){closeCart();closeMenu();document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});}
 });
@@ -3656,6 +3963,8 @@ applySettingsToPage();
 startSlider();
 tickCountdown();
 setInterval(tickCountdown,1000);
+renderAccount();
+renderOrders();
 window.addEventListener("hashchange",routeFromHash);
 routeFromHash();
 </script>
