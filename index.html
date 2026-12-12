@@ -79,8 +79,6 @@ header{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.96);backdro
 .catbar button{border:0;background:transparent;padding:9px 15px;border-radius:999px;font-weight:700;font-size:14.5px;color:#26335c;display:inline-flex;gap:7px;align-items:center;min-height:40px}
 .catbar button:hover{background:#fff}
 .catbar button.active{background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(124,58,237,.3)}
-.catbar .admin-link{margin-left:auto;background:#0f172a;color:#fbbf24}
-.catbar .admin-link:hover{background:#1e293b}
 /* hero */
 .hero{padding-top:20px;padding-bottom:6px}
 .hero-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:18px}
@@ -1133,7 +1131,7 @@ img{height:auto}
    <span class="sec-actions"><button class="view-all more-btn" data-scrollto="catSections">More Products &gt;</button></span>
   </div>
   <div class="grid" id="productGrid"></div>
-  <p id="gridEmpty" style="display:none;font-weight:700;color:var(--muted);padding:24px 0;text-align:center">এই ক্যাটাগরিতে এখন প্রোডাক্ট নেই। Admin Panel থেকে নতুন প্রোডাক্ট যোগ করা যাবে।</p>
+  <p id="gridEmpty" style="display:none;font-weight:700;color:var(--muted);padding:24px 0;text-align:center">এই ক্যাটাগরিতে এখন প্রোডাক্ট নেই। শীঘ্রই নতুন প্রোডাক্ট আসছে।</p>
   <div class="load-more-wrap"><button class="load-more-btn" id="loadMoreBtn">Load More</button></div>
  </div></section>
 
@@ -1436,7 +1434,6 @@ img{height:auto}
    <a href="#" data-open-product="course">› Blogs / Course</a>
    <a href="#" data-info="terms">› Terms &amp; Conditions</a>
    <a href="#" id="footerCart">› আমার কার্ট</a>
-   <a href="#" id="footerAdmin">› Admin Panel</a>
   </div>
   <div class="footer-follow">
    <h4>Follow Us</h4>
@@ -1475,7 +1472,6 @@ img{height:auto}
    <button data-info="about">About Us</button>
    <button data-info="privacy">Privacy Policy</button>
    <button data-info="refund">Refund Policy</button>
-   <button id="menuAdmin">⚙ Admin Panel</button>
    <button id="menuLogin">লগইন / আমার অ্যাকাউন্ট</button>
   </div>
   <p class="menu-support">সাপোর্ট: <b id="menuPhone">01700-000000</b><br>সকাল ৯টা – রাত ১২টা</p>
@@ -1826,9 +1822,7 @@ function renderCatSections(){
 function renderCats(){
  var icons={ai:"✦",video:"▶",education:"✎",streaming:"▸",course:"★",more:"☁"};
  $("catNav").innerHTML='<button data-cat="all"'+(currentCat==="all"?' class="active"':"")+'>☰ All Categories</button>'
-  +Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'"'+(currentCat===k?' class="active"':"")+'>'+(icons[k]||"•")+" "+esc(CATS[k])+"</button>";}).join("")
-  +'<button class="admin-link" id="adminNavBtn">⚙ Admin Panel</button>';
- $("adminNavBtn").onclick=openAdmin;
+  +Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'"'+(currentCat===k?' class="active"':"")+'>'+(icons[k]||"•")+" "+esc(CATS[k])+"</button>";}).join("");
  $("menuCats").innerHTML='<button class="menu-allcat" data-menu-cat="all">☰ All Categories</button>'
   +Object.keys(CATS).map(function(k){return '<button class="menu-item" data-menu-cat="'+k+'">'+(icons[k]||"•")+" "+esc(CATS[k])+" <span>›</span></button>";}).join("");
 }
@@ -3023,7 +3017,6 @@ $("confirmYesBtn").onclick=function(){
 };
 $("orderSearch").addEventListener("input",renderAdmin);
 $("prodSearch").addEventListener("input",renderAdmin);
-$("footerAdmin").onclick=function(e){e.preventDefault();openAdmin();};
 $("footerCart").onclick=function(e){e.preventDefault();openCart();};
 $("announcePhone").onclick=function(e){e.preventDefault();waOrder("সাপোর্ট দরকার");};
 function openMenu(){$("menuOverlay").classList.add("open");$("menuDrawer").classList.add("open");}
@@ -3034,7 +3027,6 @@ $("menuOverlay").onclick=closeMenu;
 Array.prototype.forEach.call(document.querySelectorAll("[data-menu-scroll]"),function(b){
  b.onclick=function(){closeMenu();showView("shopView");setTimeout(function(){scrollToId(b.getAttribute("data-menu-scroll"));},60);};
 });
-$("menuAdmin").onclick=function(){closeMenu();openAdmin();};
 $("menuCourse").onclick=function(){closeMenu();openProduct("course");};
 $("menuLogin").onclick=function(){closeMenu();$("loginBtn").click();};
 $("footerWa").onclick=function(e){e.preventDefault();waOrder("সাপোর্ট দরকার");};
