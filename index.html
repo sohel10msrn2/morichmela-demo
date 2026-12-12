@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
  --blue:#2563eb; --violet:#7c3aed; --magenta:#c026d3; --ink:#0f172a; --muted:#64748b;
@@ -1400,7 +1401,7 @@ img{height:auto}
      <div class="field"><label for="setEmail">ইমেইল</label><input id="setEmail" placeholder="ইমেইল" type="email"></div>
      <div class="field"><label for="setAddress">ঠিকানা</label><input id="setAddress" placeholder="ঠিকানা"></div>
      <div class="field"><label for="setHours">সাপোর্টের সময়</label><input id="setHours" placeholder="সাপোর্টের সময়"></div>
-     <div class="field"><label for="setGoogleClientId">Google Login Client ID</label><input id="setGoogleClientId" placeholder="xxxxxxxx.apps.googleusercontent.com" autocomplete="off"><div class="hint">Google Cloud Console থেকে তৈরি OAuth Web Client ID বসালে ক্রেতারা আসল Gmail সিলেক্ট করে লগইন করতে পারবেন। খালি থাকলে Gmail বাটনে সেটআপের নোটিশ দেখাবে, ভুয়া লগইন হবে না।</div></div>
+     <div class="field"><label for="setGoogleClientId">Google Login Client ID</label><input id="setGoogleClientId" placeholder="xxxxxxxx.apps.googleusercontent.com" autocomplete="off"><div class="hint">আসল Google Client ID আগে থেকেই বসানো আছে — কোনো সেটআপ ছাড়াই ক্রেতারা Gmail সিলেক্ট করে লগইন করতে পারবেন। এখানে অন্য Client ID বসালে সেটাই ব্যবহার হবে; ফিল্ড খালি করে সেভ করলে আবার আগের (ডিফল্ট) ID-তেই ফিরে যাবে।</div></div>
      <div class="field"><label for="setAdminPass">Admin পাসওয়ার্ড বদলান</label><input id="setAdminPass" type="password" placeholder="খালি রাখলে আগেরটাই থাকবে"></div>
      <button class="btn btn-grad" id="saveSettingsBtn" style="width:100%;padding:13px">সেটিংস সেভ করুন</button>
      <button class="btn" id="resetStoreBtn" style="width:100%;margin-top:8px;color:var(--red)">সবকিছু ডিফল্টে ফিরিয়ে নিন (Reset)</button>
@@ -1591,9 +1592,10 @@ img{height:auto}
 
 <script>
 "use strict";
-/* Google Login: paste the OAuth Web Client ID here, or set it in Admin Panel > Settings > Google Login Client ID.
-   Example: "1234567890-abc.apps.googleusercontent.com". Empty = Gmail button shows setup notice (no fake login). */
-var GOOGLE_CLIENT_ID = "";
+/* Google Login: owner's real OAuth Web Client ID (authorized origin https://sohel10msrn2.github.io,
+   consent screen In production). Works out of the box — no admin setup needed.
+   Admin Panel > Settings > Google Login Client ID can override it; clearing that field returns to this default. */
+var GOOGLE_CLIENT_ID = "496691807766-bf5kvcpr0lek8sn0aj7vhq6amad18ahk.apps.googleusercontent.com";
 /* ================= SM Tech Shop storefront ================= */
 var CATS = {ai:"AI Tools", video:"Video Editing", education:"Education", streaming:"Streaming", course:"Courses", more:"Cloud & More"};
 var products = [
@@ -2797,6 +2799,47 @@ function upsertGoogleAccount(profile){
  saveAccounts(list);
  return acct;
 }
+function decodeGoogleCredential(credential){
+ /* Google Identity Services returns a signed ID token (JWT) in resp.credential.
+    Decode its payload to read the selected account's name / email / picture. */
+ var parts=String(credential||"").split(".");
+ if(parts.length<2)throw new Error("bad credential");
+ var b64=parts[1].replace(/-/g,"+").replace(/_/g,"/");
+ while(b64.length%4)b64+="=";
+ var json=decodeURIComponent(atob(b64).split("").map(function(c){
+  return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2);
+ }).join(""));
+ var payload=JSON.parse(json);
+ return {name:payload.name||"",email:payload.email||"",picture:payload.picture||"",sub:payload.sub||""};
+}
+function finishGoogleProfile(profile){
+ var acct=upsertGoogleAccount(profile);
+ finishLogin(acct,"Gmail দিয়ে লগইন হয়েছে — "+acct.name);
+}
+function googleTokenFallback(clientId,btn){
+ /* Fallback account chooser: OAuth token client forced to show Google's
+    account-selection screen (prompt:"select_account") on every click. */
+ var client=google.accounts.oauth2.initTokenClient({
+  client_id:clientId,
+  scope:"openid email profile",
+  callback:function(resp){
+   btn.disabled=false;btn.style.opacity="";
+   if(!resp||resp.error||!resp.access_token){
+    googleNotice("Gmail লগইন সম্পন্ন হয়নি — আবার চেষ্টা করুন, অথবা নিচে ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।");
+    return;
+   }
+   fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+resp.access_token}})
+    .then(function(r){if(!r.ok)throw new Error("userinfo");return r.json();})
+    .then(function(profile){finishGoogleProfile(profile);})
+    .catch(function(){googleNotice("Gmail-এর তথ্য পাওয়া যায়নি — আবার চেষ্টা করুন।");});
+  },
+  error_callback:function(){
+   btn.disabled=false;btn.style.opacity="";
+   googleNotice("Gmail সিলেকশন বন্ধ করা হয়েছে বা Google লগইন চালু করা যায়নি — আবার চেষ্টা করুন, অথবা ইমেইল দিয়ে লগইন করুন।");
+  }
+ });
+ client.requestAccessToken({prompt:"select_account"});
+}
 function continueWithGmail(){
  var clientId=getGoogleClientId();
  if(!clientId){
@@ -2809,29 +2852,56 @@ function continueWithGmail(){
  btn.disabled=true;btn.style.opacity=".65";
  googleNotice("Google-এর Gmail সিলেকশন খোলা হচ্ছে… আপনার Gmail অ্যাকাউন্টটি সিলেক্ট করুন।");
  loadGoogleIdentity().then(function(){
-  var client=google.accounts.oauth2.initTokenClient({
-   client_id:clientId,
-   scope:"openid email profile",
-   callback:function(resp){
-    btn.disabled=false;btn.style.opacity="";
-    if(!resp||resp.error||!resp.access_token){
-     googleNotice("Gmail লগইন সম্পন্ন হয়নি — আবার চেষ্টা করুন, অথবা নিচে ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।");
-     return;
+  var settled=false;
+  function fallbackOnce(){
+   if(settled)return;settled=true;
+   try{googleTokenFallback(clientId,btn);}
+   catch(e){btn.disabled=false;btn.style.opacity="";googleNotice("Google লগইন চালু করা যায়নি — আবার চেষ্টা করুন, অথবা ইমেইল দিয়ে লগইন করুন।");}
+  }
+  try{
+   /* Primary: Google Identity Services account chooser. auto_select stays off,
+      so Google always asks which Gmail account to use; the chosen account comes
+      back as a credential (ID token) that we decode for name/email/picture. */
+   google.accounts.id.initialize({
+    client_id:clientId,
+    auto_select:false,
+    cancel_on_tap_outside:true,
+    callback:function(resp){
+     settled=true;
+     btn.disabled=false;btn.style.opacity="";
+     try{
+      if(!resp||!resp.credential)throw new Error("no credential");
+      finishGoogleProfile(decodeGoogleCredential(resp.credential));
+     }catch(e){
+      googleNotice("Gmail-এর তথ্য পাওয়া যায়নি — আবার চেষ্টা করুন, অথবা ইমেইল দিয়ে লগইন করুন।");
+     }
     }
-    fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+resp.access_token}})
-     .then(function(r){if(!r.ok)throw new Error("userinfo");return r.json();})
-     .then(function(profile){
-      var acct=upsertGoogleAccount(profile);
-      finishLogin(acct,"Gmail দিয়ে লগইন হয়েছে — "+acct.name);
-     })
-     .catch(function(){googleNotice("Gmail-এর তথ্য পাওয়া যায়নি — আবার চেষ্টা করুন।");});
-   },
-   error_callback:function(){
-    btn.disabled=false;btn.style.opacity="";
-    googleNotice("Gmail সিলেকশন বন্ধ করা হয়েছে বা Google লগইন চালু করা যায়নি — আবার চেষ্টা করুন, অথবা ইমেইল দিয়ে লগইন করুন।");
-   }
-  });
-  client.requestAccessToken({prompt:"select_account"});
+   });
+   /* GIS One Tap account-chooser method (not the browser dialog of the same name) */
+   google.accounts.id["prompt"](function(notification){
+    if(!notification||settled)return;
+    if(notification.isNotDisplayed&&notification.isNotDisplayed()){
+     /* One Tap could not be shown (browser/cooldown) — open the chooser popup instead. */
+     fallbackOnce();
+    }else if(notification.isSkippedMoment&&notification.isSkippedMoment()){
+     var reason=notification.getSkippedReason?notification.getSkippedReason():"";
+     if(reason==="user_cancel"||reason==="tap_outside"){
+      settled=true;btn.disabled=false;btn.style.opacity="";
+      googleNotice("Gmail সিলেকশন বন্ধ করা হয়েছে — আবার চেষ্টা করুন, অথবা ইমেইল দিয়ে লগইন করুন।");
+     }else{
+      fallbackOnce();
+     }
+    }else if(notification.isDismissedMoment&&notification.isDismissedMoment()){
+     var dreason=notification.getDismissedReason?notification.getDismissedReason():"";
+     if(dreason!=="credential_returned"&&!settled){
+      settled=true;btn.disabled=false;btn.style.opacity="";
+      googleNotice("Gmail সিলেকশন বন্ধ করা হয়েছে — আবার চেষ্টা করুন, অথবা ইমেইল দিয়ে লগইন করুন।");
+     }
+    }
+   });
+  }catch(e){
+   fallbackOnce();
+  }
  }).catch(function(){
   btn.disabled=false;btn.style.opacity="";
   googleNotice("Google লগইন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা নিচে ইমেইল দিয়ে লগইন করুন।");
