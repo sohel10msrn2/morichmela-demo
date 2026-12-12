@@ -2215,7 +2215,12 @@ function askConfirm(title,text,withReason,cb){
  $("confirmModal").classList.add("open");
 }
 function openAdmin(){
- if(adminAuthed){renderAdmin();showView("adminView");return;}
+ if(location.hash!=="#admin")location.hash="admin";
+ if(adminAuthed){
+  if($("adminView").classList.contains("active"))return;
+  renderAdmin();showView("adminView");return;
+ }
+ if($("adminLoginModal").classList.contains("open"))return;
  $("adminPassHint").textContent=!settings.adminPass
   ?"প্রথমবার ঢুকছেন — নিজের পছন্দের Admin পাসওয়ার্ড বসান (কমপক্ষে ৪ অক্ষর)। পরেরবার এই পাসওয়ার্ড দিয়েই ঢুকতে হবে।"
   :"আপনার সেট করা Admin পাসওয়ার্ড দিন।";
@@ -2224,6 +2229,20 @@ function openAdmin(){
  $("errAdminPass").style.display="none";
  $("adminLoginModal").classList.add("open");
  setTimeout(function(){$("adminPassInput").focus();},80);
+}
+/* hash deep links: #admin = Admin Panel, #home / no hash = shop homepage */
+function goShopHome(){
+ if(location.hash!=="#home")location.hash="home";
+ $("adminLoginModal").classList.remove("open");
+ showView("shopView");
+}
+function routeFromHash(){
+ var h=(location.hash||"").toLowerCase();
+ if(h==="#admin"){openAdmin();}
+ else if(h==="#home"||h===""||h==="#"){
+  $("adminLoginModal").classList.remove("open");
+  showView("shopView");
+ }
 }
 function renderAdmin(){
  var today=new Date();today.setHours(0,0,0,0);
@@ -2564,7 +2583,7 @@ document.addEventListener("click",function(ev){
  if(adminScroll){scrollToId(adminScroll.getAttribute("data-admin-scroll"));return;}
  var viewCat=closest("[data-view-cat]");
  if(viewCat){setCategory(viewCat.getAttribute("data-view-cat"));showView("shopView");setTimeout(function(){scrollToId("products");},60);return;}
- if(closest("[data-close-modal]")){document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});return;}
+ if(closest("[data-close-modal]")){var wasAdminLogin=$("adminLoginModal").classList.contains("open");document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});if(wasAdminLogin&&location.hash==="#admin")location.hash="home";return;}
 });
 function setCategory(cat){
  currentCat=cat;
@@ -2572,7 +2591,7 @@ function setCategory(cat){
  renderCats();
  renderGrid();
 }
-$("logoHome").onclick=function(e){e.preventDefault();setCategory("all");showView("shopView");};
+$("logoHome").onclick=function(e){e.preventDefault();setCategory("all");if(location.hash==="#admin")goShopHome();else showView("shopView");};
 $("cartBtn").onclick=openCart;
 $("closeCart").onclick=closeCart;
 $("overlay").onclick=closeCart;
@@ -2640,9 +2659,9 @@ $("googleLoginBtn").onclick=function(){
  toast("স্বাগতম SM Tech Shop-এ!");
 };
 
-$("adminBackShop").onclick=function(){showView("shopView");};
-$("adminLogout").onclick=function(){adminAuthed=false;showView("shopView");toast("Admin Panel থেকে লগআউট হয়েছে");};
-$("quickShop").onclick=function(){showView("shopView");};
+$("adminBackShop").onclick=function(){goShopHome();};
+$("adminLogout").onclick=function(){adminAuthed=false;goShopHome();toast("Admin Panel থেকে লগআউট হয়েছে");};
+$("quickShop").onclick=function(){goShopHome();};
 $("adminLoginBtn").onclick=function(){
  var entered=$("adminPassInput").value;
  if(!settings.adminPass){
@@ -2769,11 +2788,11 @@ $("addReviewBtn").onclick=function(){
 /* bottom nav */
 function bnActive(id){["bnMenu","bnHome","bnWa","bnCart"].forEach(function(x){$(x).classList.toggle("on",x===id);});}
 $("bnMenu").onclick=function(){bnActive("bnMenu");openMenu();};
-$("bnHome").onclick=function(){bnActive("bnHome");showView("shopView");window.scrollTo({top:0,behavior:"smooth"});};
+$("bnHome").onclick=function(){bnActive("bnHome");if(location.hash==="#admin"){goShopHome();}else{showView("shopView");window.scrollTo({top:0,behavior:"smooth"});}};
 $("bnWa").onclick=function(){bnActive("bnWa");waOrder("প্রোডাক্ট সম্পর্কে জানতে চাই");};
 $("bnCart").onclick=function(){bnActive("bnCart");openCart();};
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){closeCart();closeMenu();document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});}
+ if(e.key==="Escape"){var wasAdminLogin=$("adminLoginModal").classList.contains("open");closeCart();closeMenu();document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});if(wasAdminLogin&&location.hash==="#admin")location.hash="home";}
 });
 
 /* ---------- init ---------- */
@@ -2785,6 +2804,8 @@ applySettingsToPage();
 startSlider();
 tickCountdown();
 setInterval(tickCountdown,1000);
+window.addEventListener("hashchange",routeFromHash);
+routeFromHash();
 </script>
 </body>
 </html>
