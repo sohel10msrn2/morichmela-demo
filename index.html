@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="SM Tech Shop — Premium subscriptions & courses in Bangladesh. CapCut Pro, ChatGPT Plus, Canva Pro, AI Video Course. bKash/Nagad payment, fast delivery.">
+<meta name="description" content="SM Tech Shop — Premium subscriptions & courses in Bangladesh. CapCut Pro, ChatGPT Plus, Canva Pro, AI Video Course. bKash/Nagad/USDT (BEP20) payment, fast delivery.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%23c026d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='26' font-weight='900' fill='white'%3ESM%3C/text%3E%3C/svg%3E">
 <title>SM Tech Shop — Premium Subscriptions &amp; Courses in Bangladesh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -998,6 +998,12 @@ img{height:auto}
 .pay-group{border:2px solid var(--border);border-radius:16px;padding:14px;margin-bottom:13px}
 .pay-group.on{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,58,237,.12)}
 .pay-group h4{font-size:16px;margin-bottom:11px}
+.pay-set-card{border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;background:#fff}
+.pay-set-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.pay-set-head b{font-size:18px}
+.pay-set-head .field{margin:0;display:flex;align-items:center;gap:8px}
+.pay-set-head .field label{margin:0}
+.pay-set-head select{width:auto;padding:9px 12px;font-weight:800}
 .pay-tiles{grid-template-columns:repeat(2,1fr)}
 .pay-tiles.one{grid-template-columns:1fr}
 .pay-addr{font-size:15px;word-break:break-all;letter-spacing:0;line-height:1.5}
@@ -1495,12 +1501,33 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
     </div>
     <div class="panel" id="adminPaySettings">
      <h3>💳 পেমেন্ট সেটিংস</h3>
-     <div class="field"><label for="setBkash">bKash নম্বর (Send Money)</label><input id="setBkash" placeholder="আপনার bKash নম্বর লিখুন (01XXXXXXXXX)" inputmode="tel"></div>
-     <div class="field"><label for="setBkashType">bKash অ্যাকাউন্টের ধরন</label><select id="setBkashType"><option>Personal</option><option>Agent</option><option>Merchant</option></select></div>
-     <div class="field"><label for="setNagad">Nagad নম্বর (Send Money)</label><input id="setNagad" placeholder="আপনার Nagad নম্বর লিখুন (01XXXXXXXXX)" inputmode="tel"></div>
-     <div class="field"><label for="setNagadType">Nagad অ্যাকাউন্টের ধরন</label><select id="setNagadType"><option>Personal</option><option>Agent</option><option>Merchant</option></select></div>
-     <div class="field"><label for="setUsdt">USDT (BEP20) ওয়ালেট অ্যাড্রেস</label><input id="setUsdt" placeholder="0x..."></div>
-     <div class="field"><label for="setUsdtRate">USDT রেট (1 USDT = কত ৳)</label><input id="setUsdtRate" placeholder="125" type="number" min="1" step="0.5"></div>
+     <p style="font-weight:700;color:var(--muted);line-height:1.6;margin:-6px 0 16px">পেমেন্ট মেথড শুধু এই তিনটিই — bKash, Nagad আর USDT (BEP20)। যেটা বন্ধ রাখবেন, সেটা চেকআউটে দেখা যাবে না।</p>
+     <div class="pay-set-card">
+      <div class="pay-set-head"><b style="color:#E2136E">bKash</b>
+       <div class="field"><label for="setBkashOn">অবস্থা</label><select id="setBkashOn"><option value="on">চালু</option><option value="off">বন্ধ</option></select></div></div>
+      <div class="form-2">
+       <div class="field"><label for="setBkash">bKash নম্বর (Send Money)</label><input id="setBkash" placeholder="আপনার bKash নম্বর লিখুন (01XXXXXXXXX)" inputmode="tel"></div>
+       <div class="field"><label for="setBkashType">bKash অ্যাকাউন্টের ধরন</label><select id="setBkashType"><option>Personal</option><option>Agent</option><option>Merchant</option></select></div>
+      </div>
+      <div class="field" style="margin:0"><label for="setBkashNote">ক্রেতার জন্য নির্দেশনা (ঐচ্ছিক)</label><input id="setBkashNote" placeholder="যেমন: Send Money করে Transaction ID বসান"></div>
+     </div>
+     <div class="pay-set-card">
+      <div class="pay-set-head"><b style="color:#F6921E">Nagad</b>
+       <div class="field"><label for="setNagadOn">অবস্থা</label><select id="setNagadOn"><option value="on">চালু</option><option value="off">বন্ধ</option></select></div></div>
+      <div class="form-2">
+       <div class="field"><label for="setNagad">Nagad নম্বর (Send Money)</label><input id="setNagad" placeholder="আপনার Nagad নম্বর লিখুন (01XXXXXXXXX)" inputmode="tel"></div>
+       <div class="field"><label for="setNagadType">Nagad অ্যাকাউন্টের ধরন</label><select id="setNagadType"><option>Personal</option><option>Agent</option><option>Merchant</option></select></div>
+      </div>
+      <div class="field" style="margin:0"><label for="setNagadNote">ক্রেতার জন্য নির্দেশনা (ঐচ্ছিক)</label><input id="setNagadNote" placeholder="যেমন: Send Money করে Transaction ID বসান"></div>
+     </div>
+     <div class="pay-set-card">
+      <div class="pay-set-head"><b style="color:#0f766e">USDT (BEP20)</b>
+       <div class="field"><label for="setUsdtOn">অবস্থা</label><select id="setUsdtOn"><option value="on">চালু</option><option value="off">বন্ধ</option></select></div></div>
+      <div class="form-2">
+       <div class="field" style="margin:0"><label for="setUsdt">USDT (BEP20) ওয়ালেট অ্যাড্রেস</label><input id="setUsdt" placeholder="0x..."></div>
+       <div class="field" style="margin:0"><label for="setUsdtRate">USDT রেট (1 USDT = কত ৳)</label><input id="setUsdtRate" placeholder="125" type="number" min="1" step="0.5"></div>
+      </div>
+     </div>
      <button class="btn btn-grad" id="savePayBtn" style="width:100%;padding:13px">পেমেন্ট সেটিংস সেভ করুন</button>
     </div>
     <div class="panel" id="adminSocial">
@@ -1621,9 +1648,9 @@ body.admin-mode .announce,body.admin-mode header,body.admin-mode #siteFooter,bod
    </div>
    <h4 class="we-accept">WE ACCEPT</h4>
    <div class="pay-badges">
-    <span class="pay-badge" style="color:#E2136E">bKash</span>
-    <span class="pay-badge" style="color:#F6921E">Nagad</span>
-    <span class="pay-badge" style="color:#0f766e">USDT • BEP20</span>
+    <span class="pay-badge" id="payBadgeBkash" style="color:#E2136E">bKash</span>
+    <span class="pay-badge" id="payBadgeNagad" style="color:#F6921E">Nagad</span>
+    <span class="pay-badge" id="payBadgeUsdt" style="color:#0f766e">USDT • BEP20</span>
    </div>
   </div>
  </div>
@@ -1770,8 +1797,9 @@ var products = [
   plans:[{label:"শুধু কোর্স",price:799,old:2500},{label:"কোর্স + চ্যানেল রিভিউ",price:1499,old:4000}]}
 ];
 var BEST_IDS = ["capcut","chatgpt-shared","canva","gemini","duolingo","course"];
-var settings = {bkash:"01XXXXXXXXX", bkashType:"Personal", nagad:"01XXXXXXXXX", nagadType:"Personal",
- usdt:"0x0000000000000000000000000000000000000000", usdtRate:125,
+var settings = {bkash:"01XXXXXXXXX", bkashType:"Personal", bkashOn:true, bkashNote:"",
+ nagad:"01XXXXXXXXX", nagadType:"Personal", nagadOn:true, nagadNote:"",
+ usdt:"0x0000000000000000000000000000000000000000", usdtRate:125, usdtOn:true,
  whatsapp:"01XXXXXXXXX", waGroup:"", telegram:"", facebook:"",
  shopName:"SM Tech Shop", tagline:"বাংলাদেশের ক্রিয়েটর, ছাত্র আর ফ্রিল্যান্সারদের জন্য প্রিমিয়াম সাবস্ক্রিপশন ও কোর্স — টাকায় পেমেন্ট, দ্রুত ডেলিভারি, ফুল ওয়ারেন্টি।",
  announce:"সারা বাংলাদেশে bKash / Nagad / USDT (BEP20) পেমেন্ট  •  ৫–৩০ মিনিটে ডেলিভারি  •  ফুল ওয়ারেন্টি",
@@ -1811,7 +1839,14 @@ function loadStore(){
   var raw=localStorage.getItem(STORE_KEY); if(!raw)return;
   var d=JSON.parse(raw); if(!d)return;
   if(d.products&&d.products.length)products=d.products;
-  if(d.settings)settings=Object.assign(settings,d.settings);
+  if(d.settings){settings=Object.assign(settings,d.settings);
+   var keepKeys={bkash:1,bkashType:1,bkashOn:1,bkashNote:1,nagad:1,nagadType:1,nagadOn:1,nagadNote:1,usdt:1,usdtRate:1,usdtOn:1,whatsapp:1,waGroup:1,telegram:1,facebook:1,shopName:1,tagline:1,announce:1,email:1,address:1,hours:1,flashId:1,flashHours:1,flashEnd:1,adminEmail:1,adminPass:1,googleClientId:1};
+   Object.keys(settings).forEach(function(k){if(!keepKeys[k])delete settings[k];});
+   if(settings.bkashOn===undefined)settings.bkashOn=true;
+   if(settings.nagadOn===undefined)settings.nagadOn=true;
+   if(settings.usdtOn===undefined)settings.usdtOn=true;
+   if(!settings.bkashNote)settings.bkashNote="";
+   if(!settings.nagadNote)settings.nagadNote="";}
   if(d.orders)orders=d.orders;
   if(d.coupons)coupons=d.coupons;
   if(d.banners&&d.banners.length)banners=d.banners;
@@ -2291,7 +2326,13 @@ function tickCountdown(){
 
 /* ---------- checkout ---------- */
 function isCrypto(){return payMethod.indexOf("USDT")===0;}
+function payEnabled(m){
+ if(m==="bKash")return settings.bkashOn!==false;
+ if(m==="Nagad")return settings.nagadOn!==false;
+ return settings.usdtOn!==false;
+}
 function payReady(){
+ if(!payEnabled(payMethod))return false;
  if(isCrypto())return /^0x[0-9a-fA-F]{40}$/.test(settings.usdt)&&!/^0x0+$/.test(settings.usdt);
  var num=payMethod==="bKash"?settings.bkash:settings.nagad;
  return /^01[3-9]\d{8}$/.test(String(num).replace(/[^0-9]/g,""));
@@ -2312,10 +2353,16 @@ function renderCheckout(){
  updatePayUI();
 }
 function updatePayUI(){
+ if(!payEnabled(payMethod)){
+  payMethod=payEnabled("bKash")?"bKash":(payEnabled("Nagad")?"Nagad":"USDT (BEP20)");
+ }
  var t=cartTotals(), crypto=isCrypto();
  Array.prototype.forEach.call(document.querySelectorAll("[data-pay]"),function(b){
   b.classList.toggle("active",b.getAttribute("data-pay")===payMethod);
+  b.style.display=payEnabled(b.getAttribute("data-pay"))?"":"none";
  });
+ $("groupMobile").style.display=(payEnabled("bKash")||payEnabled("Nagad"))?"":"none";
+ $("groupCrypto").style.display=payEnabled("USDT (BEP20)")?"":"none";
  $("groupMobile").classList.toggle("on",!crypto);
  $("groupCrypto").classList.toggle("on",crypto);
  $("senderField").style.display=crypto?"none":"";
@@ -2333,10 +2380,11 @@ function updatePayUI(){
  }else{
   var num=payMethod==="bKash"?settings.bkash:settings.nagad;
   var type=payMethod==="bKash"?settings.bkashType:settings.nagadType;
+  var note=payMethod==="bKash"?settings.bkashNote:settings.nagadNote;
   $("payStep1").innerHTML="ধাপ ১: নিচের "+payMethod+" নম্বরে <b>"+money(t.total)+"</b> Send Money করুন";
   $("payNumber").textContent=num;
   $("copyNumBtn").textContent="নম্বর কপি করুন";
-  $("payDetail").innerHTML="অ্যাকাউন্টের ধরন: <b>"+esc(type||"Personal")+"</b> • পাঠাতে হবে: <b>"+money(t.total)+"</b>"+(payReady()?"":'<br><span style="color:var(--red)">'+payMethod+' নম্বর এখনো সেট করা হয়নি — অর্ডারের আগে WhatsApp-এ যোগাযোগ করুন।</span>');
+  $("payDetail").innerHTML="অ্যাকাউন্টের ধরন: <b>"+esc(type||"Personal")+"</b> • পাঠাতে হবে: <b>"+money(t.total)+"</b>"+(note?"<br>"+esc(note):"")+(payReady()?"":'<br><span style="color:var(--red)">'+payMethod+' নম্বর এখনো সেট করা হয়নি — অর্ডারের আগে WhatsApp-এ যোগাযোগ করুন।</span>');
   $("payStep2").textContent="ধাপ ২: টাকা পাঠানোর পর আপনার নম্বর আর Transaction ID বসান";
   $("trxLabel").textContent="Transaction ID *";
   $("trxId").placeholder="যেমন: 9HX7K2LMNP";
@@ -2681,8 +2729,11 @@ function renderAdmin(){
  $("setFlashPrice").value=flashP?basePlan(flashP).price:"";
  $("setFlashHours").value=settings.flashHours||24;
  $("setBkash").value=settings.bkash;$("setBkashType").value=settings.bkashType||"Personal";
+ $("setBkashOn").value=settings.bkashOn===false?"off":"on";$("setBkashNote").value=settings.bkashNote||"";
  $("setNagad").value=settings.nagad;$("setNagadType").value=settings.nagadType||"Personal";
+ $("setNagadOn").value=settings.nagadOn===false?"off":"on";$("setNagadNote").value=settings.nagadNote||"";
  $("setUsdt").value=settings.usdt;$("setUsdtRate").value=settings.usdtRate;
+ $("setUsdtOn").value=settings.usdtOn===false?"off":"on";
  $("setWhatsapp").value=settings.whatsapp;$("setWaGroup").value=settings.waGroup||"";
  $("setTelegram").value=settings.telegram||"";$("setFacebook").value=settings.facebook||"";
  $("setShopName").value=settings.shopName;$("setTagline").value=settings.tagline;
@@ -2830,6 +2881,9 @@ function applySettingsToPage(){
  $("footerEmail").textContent=settings.email;
  $("footerAddress").textContent=settings.address;
  if($("menuPhone"))$("menuPhone").textContent=settings.whatsapp;
+ if($("payBadgeBkash"))$("payBadgeBkash").style.display=settings.bkashOn===false?"none":"";
+ if($("payBadgeNagad"))$("payBadgeNagad").style.display=settings.nagadOn===false?"none":"";
+ if($("payBadgeUsdt"))$("payBadgeUsdt").style.display=settings.usdtOn===false?"none":"";
  var parts=settings.shopName.split(" ");
  var first=parts.shift()||"SM";
  Array.prototype.forEach.call(document.querySelectorAll(".logo-name"),function(el){
@@ -3440,11 +3494,16 @@ $("addProductBtn").onclick=addProductFromAdmin;
 $("cancelEditBtn").onclick=function(){resetProductForm();renderAdmin();showAdminScreen("adminProducts");};
 $("addPlanRowBtn").onclick=function(){$("planRows").insertAdjacentHTML("beforeend",planRowHTML());};
 $("savePayBtn").onclick=function(){
+ var bkOn=$("setBkashOn").value==="on", ngOn=$("setNagadOn").value==="on", usOn=$("setUsdtOn").value==="on";
+ if(!bkOn&&!ngOn&&!usOn){toast("অন্তত একটি পেমেন্ট মেথড চালু রাখুন — bKash, Nagad অথবা USDT (BEP20)");return;}
  settings.bkash=$("setBkash").value.trim()||settings.bkash;
  settings.bkashType=$("setBkashType").value;
+ settings.bkashOn=bkOn;settings.bkashNote=$("setBkashNote").value.trim();
  settings.nagad=$("setNagad").value.trim()||settings.nagad;
  settings.nagadType=$("setNagadType").value;
+ settings.nagadOn=ngOn;settings.nagadNote=$("setNagadNote").value.trim();
  settings.usdt=$("setUsdt").value.trim()||settings.usdt;
+ settings.usdtOn=usOn;
  var rate=Number($("setUsdtRate").value);if(rate>0)settings.usdtRate=rate;
  saveStore();applySettingsToPage();renderAdmin();
  toast("💳 পেমেন্ট সেটিংস সেভ হয়েছে — চেকআউটে নতুন নম্বর/অ্যাড্রেস দেখা যাবে ✓");
