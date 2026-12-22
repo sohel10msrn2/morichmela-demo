@@ -1277,6 +1277,33 @@ footer h4{color:#FFC933}
 .offer-tag{color:#0A1F44}
 body{background:#FFFBF2}
 header{background:rgba(255,255,255,.97)}
+
+/* ===== Hero slider: banner art fills the WHOLE slide, every banner =====
+   The slide is pinned to the slider box (absolute inset:0) instead of
+   sizing to its text, so the background image always covers the full
+   slide height — no empty navy band under a short banner image.
+   Badge + title + Buy Now overlay sits on the left, like the CapCut
+   slide; the art's subject stays visible on the right. */
+.slider{aspect-ratio:2.15/1;min-height:300px}
+#slides{position:absolute;inset:0}
+.slide.on{position:absolute;inset:0;height:100%;min-height:0;aspect-ratio:auto;align-items:center}
+.slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
+.slide-shade{background:linear-gradient(90deg,rgba(7,22,51,.86) 0%,rgba(7,22,51,.55) 48%,rgba(7,22,51,.04) 80%)}
+.slide-copy{max-width:min(560px,66%);padding:30px 24px 34px 40px;box-sizing:border-box}
+.slide-copy h1{font-size:clamp(28px,3.4vw,40px)}
+.slide-chip{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.slide-copy h1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.14}
+.slide-copy p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slide-copy .btn{margin-top:16px}
+@media(max-width:768px){
+ .slider{aspect-ratio:2.05/1;min-height:0;border-radius:14px}
+ .slide-copy{max-width:76%;width:auto;padding:10px 10px 18px 32px}
+ .slide-chip{font-size:10px;padding:3px 9px}
+ .slide-copy h1{font-size:19px;line-height:1.16;margin:7px 0 0}
+ .slide-copy p{display:none}
+ .slide-copy .btn{margin-top:9px;padding:8px 18px;min-height:36px;font-size:13.5px}
+ .slider-dots{left:50%;transform:translateX(-50%);bottom:7px}
+}
 </style>
 </head>
 <body>
@@ -2422,8 +2449,8 @@ function renderBanners(){
   var attrs=bannerTargetAttrs(b);
   return '<div class="slide'+(i===0?" on":"")+'"'+attrs+(attrs?' style="cursor:pointer" title="ক্লিক করুন"':"")+'>'
    +(b.img?'<img class="slide-bg" src="'+esc(b.img)+'" alt="'+esc(b.title)+'" decoding="async"><div class="slide-shade"></div>':"")
-   +'<div class="slide-copy"><span class="slide-chip">'+esc(b.chip)+'</span><h1>'+esc(b.title)+'</h1><p>'+esc(b.sub)+'</p>'
-   +(b.btn&&attrs?'<button class="btn btn-yellow" style="margin-top:18px"'+attrs+'>'+esc(b.btn)+'</button>':"")
+   +'<div class="slide-copy">'+(b.chip?'<span class="slide-chip">'+esc(b.chip)+'</span>':"")+'<h1>'+esc(b.title)+'</h1>'+(b.sub?'<p>'+esc(b.sub)+'</p>':"")
+   +(attrs?'<button class="btn btn-yellow"'+attrs+'>'+esc(b.btn||"Buy Now →")+'</button>':"")
    +'</div></div>';
  }).join("");
 }
